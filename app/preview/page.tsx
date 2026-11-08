@@ -1135,7 +1135,7 @@ export default function PreviewPage() {
 
                 <canvas
                   ref={canvasRef}
-                  className="bg-white shadow-[0_16px_50px_-20px_rgba(15,23,42,0.35)] rounded-[4px] w-auto h-auto max-w-full max-h-[50vh] mx-auto md:w-full md:max-w-[560px] md:max-h-none"
+                  className="bg-white shadow-[0_16px_50px_-20px_rgba(15,23,42,0.35)] rounded-[4px] w-auto h-auto max-w-full max-h-[50vh] mx-auto md:max-w-[560px] md:max-h-[56vh]"
                   style={{
                     aspectRatio: "600 / 950",
                     opacity: isTemplateLoading ? 0.4 : 1,
@@ -1183,7 +1183,7 @@ export default function PreviewPage() {
                 </div>
               </div>
 
-              {PAYMENTS_ENABLED && !watermarkRemoved && !isPremiumTemplate(selectedTemplate.id) && (
+              {PAYMENTS_ENABLED && selectedTemplate && !watermarkRemoved && !isPremiumTemplate(selectedTemplate.id) && (
                 <div className="hidden md:flex items-center justify-between gap-4 px-5 py-3 border-t border-amber-200 bg-amber-50">
                   <div>
                     <p className="text-[13px] font-semibold text-amber-950">Free design includes a centered watermark</p>
@@ -1236,7 +1236,7 @@ export default function PreviewPage() {
               <span className="inline-flex items-center gap-1.5"><Printer className="w-3.5 h-3.5" /> Print on A4 for best result</span>
               <span aria-hidden>•</span>
               <span className="inline-flex items-center gap-1.5"><Sparkles className="w-3.5 h-3.5" />
-                {(!PAYMENTS_ENABLED || !isPremiumTemplate(selectedTemplate.id))
+                {selectedTemplate && (!PAYMENTS_ENABLED || !isPremiumTemplate(selectedTemplate.id))
                   ? watermarkRemoved ? "Free • No watermark" : "Free • Watermarked"
                   : "Premium • No watermark"}
               </span>
@@ -1334,7 +1334,7 @@ export default function PreviewPage() {
       {/* Mobile sticky action bar */}
       <div className="fixed bottom-0 inset-x-0 z-50 md:hidden">
         <div className="mx-3 mb-3 rounded-2xl bg-white/95 backdrop-blur border border-slate-200 shadow-[0_12px_40px_-12px_rgba(15,23,42,0.4)] p-2.5 flex flex-col gap-2" style={{ paddingBottom: "calc(0.625rem + env(safe-area-inset-bottom))" }}>
-          {PAYMENTS_ENABLED && !watermarkRemoved && !isPremiumTemplate(selectedTemplate.id) && (
+          {PAYMENTS_ENABLED && selectedTemplate && !watermarkRemoved && !isPremiumTemplate(selectedTemplate.id) && (
             <button
               type="button"
               onClick={() => setWatermarkPayOpen(true)}
