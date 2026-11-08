@@ -88,7 +88,7 @@ const HOW_IT_WORKS_STEPS = [
   {
     icon: Download,
     title: "Download & share",
-    desc: "Export instantly in high-resolution PNG or A4 PDF with no watermark, ready for WhatsApp and printing.",
+    desc: "Export instantly in high-resolution PNG or A4 PDF, ready for WhatsApp and printing.",
   },
 ];
 
@@ -374,7 +374,7 @@ export default function LandingPageClient({ landing }: { landing: LandingData })
                 {[
                   {
                     title: "Free essentials",
-                    desc: "27+ templates, HD downloads and all languages are free forever with no watermark.",
+                    desc: "27+ templates, HD downloads and all languages are free forever. Remove the centered watermark from free designs for a one-time ₹30.",
                     icon: <BadgeCheck className="w-5 h-5" />,
                   },
                   {

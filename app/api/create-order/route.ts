@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import Razorpay from "razorpay";
-import { getTemplatePrice, isPremiumTemplate } from "@/app/preview/premium";
+import { getTemplatePrice, isPremiumTemplate, WATERMARK_REMOVAL_PRICE_INR, WATERMARK_REMOVAL_PRODUCT } from "@/app/preview/premium";
 import { rateLimit } from "../payment/rate-limit";
 
 export async function POST(req: NextRequest) {
@@ -28,6 +28,7 @@ export async function POST(req: NextRequest) {
 
   let numAmount: number;
   let templateId: number | undefined;
+  const product = body?.product;
 
   if (body?.templateId !== undefined) {
     templateId = Number(body.templateId);
@@ -35,6 +36,8 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Invalid or free template ID specified." }, { status: 400 });
     }
     numAmount = getTemplatePrice(templateId) * 100;
+  } else if (product === WATERMARK_REMOVAL_PRODUCT) {
+    numAmount = WATERMARK_REMOVAL_PRICE_INR * 100;
   } else if (body?.amount !== undefined) {
     numAmount = Number(body.amount);
     if (!Number.isFinite(numAmount) || numAmount < 100) {
@@ -47,9 +50,9 @@ export async function POST(req: NextRequest) {
   const currency = "INR";
   const receipt = typeof body?.receipt === "string" && body.receipt.trim()
     ? body.receipt.trim()
-    : (templateId ? `tpl_${templateId}_${Date.now()}` : `rcpt_${Date.now()}`);
+    : (templateId ? `tpl_${templateId}_${Date.now()}` : product ? `wm_${Date.now()}` : `rcpt_${Date.now()}`);
 
-  const notes = templateId ? { templateId: String(templateId) } : (body?.notes || undefined);
+  const notes = templateId ? { templateId: String(templateId) } : product ? { product } : (body?.notes || undefined);
 
   try {
     const razorpay = new Razorpay({

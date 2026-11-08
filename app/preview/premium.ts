@@ -2,7 +2,9 @@
 // NOTE: the server (order API) looks prices up from HERE, never from the client,
 // so users can't tamper with the amount in devtools.
 
-export const PREMIUM_PRICE_INR = 15;
+export const PREMIUM_PRICE_INR = 49;
+export const WATERMARK_REMOVAL_PRICE_INR = 30;
+export const WATERMARK_REMOVAL_PRODUCT = "watermark_removal";
 
 // Master switch for premium payments. Set NEXT_PUBLIC_PAYMENTS_ENABLED=true
 // in your environment to turn payments ON; anything else (or unset) keeps
@@ -28,6 +30,7 @@ export function getTemplatePrice(id: number): number {
 // Simple and private: unlocks live only in the buyer's browser.
 // For cross-device entitlements you would add user accounts + a database.
 const UNLOCK_KEY = "biodata-premium-unlocks:v1";
+const WATERMARK_REMOVAL_KEY = "biodata-watermark-removal:v1";
 
 function readIds(): number[] {
   if (typeof window === "undefined") return [];
@@ -59,5 +62,23 @@ export function saveUnlock(id: number): void {
     }
   } catch {
     // storage full / private mode — purchase still verified, just not persisted
+  }
+}
+
+export function hasWatermarkRemoval(): boolean {
+  if (typeof window === "undefined") return false;
+  try {
+    return window.localStorage.getItem(WATERMARK_REMOVAL_KEY) === "true";
+  } catch {
+    return false;
+  }
+}
+
+export function saveWatermarkRemoval(): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.setItem(WATERMARK_REMOVAL_KEY, "true");
+  } catch {
+    // storage unavailable; payment remains verified for this session
   }
 }

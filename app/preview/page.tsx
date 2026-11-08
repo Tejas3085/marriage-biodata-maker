@@ -8,7 +8,7 @@ import Link from "next/link";
 import { useLanguageContext } from "../hooks/useLanguage";
 import { Download, Sparkles, Zap, ArrowLeft, Check, Pencil, Share2, Loader2, BadgeCheck, Printer, FileText, Image as ImageIcon, ChevronDown, Lock } from "lucide-react";
 import PayDialog from "../components/PayDialog";
-import { getTemplatePrice, hasUnlock, isPremiumTemplate, readUnlocks, saveUnlock, PREMIUM_PRICE_INR, PAYMENTS_ENABLED } from "./premium";
+import { getTemplatePrice, hasUnlock, hasWatermarkRemoval, isPremiumTemplate, readUnlocks, saveUnlock, saveWatermarkRemoval, PREMIUM_PRICE_INR, WATERMARK_REMOVAL_PRICE_INR, PAYMENTS_ENABLED } from "./premium";
 
 interface Field { label: string; value: string; }
 
@@ -182,6 +182,8 @@ export default function PreviewPage() {
   // Premium unlocks (persisted per-device in localStorage)
   const [unlockedIds, setUnlockedIds] = useState<number[]>(() => readUnlocks());
   const [payOpen, setPayOpen] = useState(false);
+  const [watermarkPayOpen, setWatermarkPayOpen] = useState(false);
+  const [watermarkRemoved, setWatermarkRemoved] = useState(() => hasWatermarkRemoval());
   const [pendingAction, setPendingAction] = useState<"png" | "pdf" | "share" | null>(null);
 
   const showToast = useCallback((msg: string) => {
@@ -926,6 +928,21 @@ export default function PreviewPage() {
     } else {
       drawBiodataContent(ctx, width, FIXED_HEIGHT, configFinal, images, adjustedTemplate, false);
     }
+
+    // Free designs carry a centered brand mark in the preview and every export.
+    // When payments are disabled, all designs are free; paid designs stay clean.
+    if (!watermarkRemoved && (!PAYMENTS_ENABLED || !isPremiumTemplate(selectedTemplate.id))) {
+      ctx.save();
+      ctx.translate(width / 2, FIXED_HEIGHT / 2);
+      ctx.rotate(-Math.PI / 5);
+      ctx.globalAlpha = 0.14;
+      ctx.fillStyle = "#475569";
+      ctx.font = '600 22px "Inter", sans-serif';
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("onlinefreebiodata.com", 0, 0);
+      ctx.restore();
+    }
   };
 
 
@@ -944,7 +961,7 @@ export default function PreviewPage() {
       if (rafRef.current) cancelAnimationFrame(rafRef.current);
       rafRef.current = null;
     };
-  }, [selectedTemplate]);
+  }, [selectedTemplate, watermarkRemoved]);
 
   // Only update when form data changes if the canvas is visible (saves CPU while off-screen)
   useEffect(() => {
@@ -1020,6 +1037,20 @@ export default function PreviewPage() {
           onPaid={handlePaid}
         />
       )}
+      {watermarkPayOpen && (
+        <PayDialog
+          open={watermarkPayOpen}
+          productType="watermark"
+          priceInr={WATERMARK_REMOVAL_PRICE_INR}
+          onClose={() => setWatermarkPayOpen(false)}
+          onPaid={() => {
+            saveWatermarkRemoval();
+            setWatermarkRemoved(true);
+            setWatermarkPayOpen(false);
+            showToast("Watermark removed — enjoy your clean biodata");
+          }}
+        />
+      )}
 
       {/* Top bar */}
       <header className="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
@@ -1064,7 +1095,7 @@ export default function PreviewPage() {
         </div>
       </header>
 
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6 md:py-10 pb-32 md:pb-16">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-3 md:py-10 pb-32 md:pb-16">
         <div className="flex flex-col lg:flex-row gap-6 items-start">
           {/* LEFT — preview */}
           <div className="w-full lg:flex-1 min-w-0">
@@ -1094,7 +1125,7 @@ export default function PreviewPage() {
                 </div>
               </div>
 
-              <div className="relative bg-[#f6f4f1] flex justify-center px-4 py-6 sm:py-8 min-h-[52vh]">
+              <div className="relative bg-[#f6f4f1] flex justify-center px-3 py-3 md:px-4 md:py-8 md:min-h-[52vh]">
                 {isTemplateLoading && (
                   <div className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-white/80 backdrop-blur-[1px]">
                     <div className="w-10 h-10 rounded-full border-[3px] border-slate-200 border-t-emerald-700 animate-spin mb-3" />
@@ -1104,13 +1135,69 @@ export default function PreviewPage() {
 
                 <canvas
                   ref={canvasRef}
-                  className="bg-white shadow-[0_16px_50px_-20px_rgba(15,23,42,0.35)] rounded-[4px] w-full max-w-[560px] h-auto mx-auto"
+                  className="bg-white shadow-[0_16px_50px_-20px_rgba(15,23,42,0.35)] rounded-[4px] w-auto h-auto max-w-full max-h-[50vh] mx-auto md:w-full md:max-w-[560px] md:max-h-none"
                   style={{
                     aspectRatio: "600 / 950",
                     opacity: isTemplateLoading ? 0.4 : 1,
                   }}
                 />
               </div>
+
+              <div className="lg:hidden border-t border-slate-100 px-3 py-3">
+                <div className="flex items-center justify-between mb-2">
+                  <h2 className="text-[12.5px] font-semibold text-slate-900">Choose a template</h2>
+                  <span className="text-[10.5px] text-slate-500">Swipe to browse</span>
+                </div>
+                <div className="flex gap-2 overflow-x-auto scroll-smooth scrollbar-hide -mx-1 px-1 pb-1">
+                  {templates.map((tpl) => {
+                    const active = tpl.id === selectedTemplate?.id;
+                    return (
+                      <button
+                        key={tpl.id}
+                        type="button"
+                        onClick={() => handleSelectTemplate(tpl)}
+                        aria-pressed={active}
+                        aria-label={`Choose design ${tpl.id}${PAYMENTS_ENABLED && isPremiumTemplate(tpl.id) ? `, ₹${PREMIUM_PRICE_INR}` : ""}`}
+                        className={`w-[72px] shrink-0 text-left rounded-lg overflow-hidden border-2 transition ${active ? "border-emerald-700 shadow-sm" : "border-slate-200"}`}
+                      >
+                        <span className="block w-full aspect-[3/4] relative bg-[#f6f4f1]">
+                          <NextImage
+                            src={tpl.img}
+                            alt=""
+                            fill
+                            loading={active ? "eager" : "lazy"}
+                            sizes="72px"
+                            className="object-contain p-1"
+                          />
+                          {active && <span className="absolute top-1 right-1 bg-emerald-700 text-white rounded-full p-0.5"><Check className="h-2.5 w-2.5" strokeWidth={3} /></span>}
+                          {PAYMENTS_ENABLED && isPremiumTemplate(tpl.id) && !unlockedIds.includes(tpl.id) && (
+                            <span className="absolute bottom-1 left-1 rounded bg-emerald-900/90 px-1 py-0.5 text-[8px] font-bold text-white">₹{PREMIUM_PRICE_INR}</span>
+                          )}
+                        </span>
+                        <span className={`block px-1 py-1 text-center text-[9.5px] font-semibold ${active ? "bg-emerald-700 text-white" : "bg-white text-slate-600"}`}>
+                          Design {tpl.id}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {PAYMENTS_ENABLED && !watermarkRemoved && !isPremiumTemplate(selectedTemplate.id) && (
+                <div className="hidden md:flex items-center justify-between gap-4 px-5 py-3 border-t border-amber-200 bg-amber-50">
+                  <div>
+                    <p className="text-[13px] font-semibold text-amber-950">Free design includes a centered watermark</p>
+                    <p className="mt-0.5 text-[11.5px] text-amber-900/75">One-time ₹{WATERMARK_REMOVAL_PRICE_INR} removes it from all free designs on this device.</p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setWatermarkPayOpen(true)}
+                    className="shrink-0 rounded-full bg-amber-900 px-4 py-2.5 text-[12px] font-semibold text-white hover:bg-amber-800 transition"
+                  >
+                    Remove watermark from all free designs · ₹{WATERMARK_REMOVAL_PRICE_INR}
+                  </button>
+                </div>
+              )}
 
               {/* Desktop actions */}
               <div className="hidden md:flex items-center gap-3 px-5 py-4 border-t border-slate-100 bg-white">
@@ -1148,57 +1235,29 @@ export default function PreviewPage() {
               <span aria-hidden>•</span>
               <span className="inline-flex items-center gap-1.5"><Printer className="w-3.5 h-3.5" /> Print on A4 for best result</span>
               <span aria-hidden>•</span>
-              <span className="inline-flex items-center gap-1.5"><Sparkles className="w-3.5 h-3.5" /> Free • No watermark</span>
+              <span className="inline-flex items-center gap-1.5"><Sparkles className="w-3.5 h-3.5" />
+                {(!PAYMENTS_ENABLED || !isPremiumTemplate(selectedTemplate.id))
+                  ? watermarkRemoved ? "Free • No watermark" : "Free • Watermarked"
+                  : "Premium • No watermark"}
+              </span>
             </div>
           </div>
 
           {/* RIGHT — template picker */}
-          <aside className="w-full lg:w-[380px] shrink-0 lg:sticky lg:top-24">
+          <aside className="hidden lg:block w-full lg:w-[380px] shrink-0 lg:sticky lg:top-24">
             <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5">
               <div className="flex items-center justify-between mb-1">
                 <h2 className="text-[15px] font-semibold tracking-tight">All designs</h2>
                 <span className="text-[12px] font-medium text-slate-500">{templates.length} designs</span>
               </div>
-              <p className="text-[12.5px] text-slate-500 mb-4">Tap a design — your details apply automatically.</p>
-
-              {/* Mobile: horizontal strip */}
-              <div className="flex lg:hidden gap-3 py-1 overflow-x-auto scroll-smooth scrollbar-hide -mx-1 px-1">
-                {templates.map((tpl) => {
-                  const active = tpl.id === selectedTemplate?.id;
-                  return (
-                    <button
-                      key={tpl.id}
-                      onClick={() => handleSelectTemplate(tpl)}
-                      aria-pressed={active}
-                      className={`w-24 shrink-0 text-left rounded-xl overflow-hidden border-2 transition ${active ? "border-emerald-700 shadow-md" : "border-slate-200 opacity-90 hover:border-slate-400"}`}
-                    >
-                      <span className="block w-full aspect-[3/4] relative bg-[#f6f4f1]">
-                        <NextImage
-                          src={tpl.img}
-                          alt={`Biodata design ${tpl.id} — ${tpl.name}`}
-                          fill
-                          loading={active ? "eager" : "lazy"}
-                          sizes="96px"
-                          className="object-contain p-1.5"
-                        />
-                        {active && (
-                          <span className="absolute top-1.5 right-1.5 bg-emerald-700 text-white rounded-full p-1 shadow">
-                            <Check className="h-3 w-3" strokeWidth={3} />
-                          </span>
-                        )}
-                        {PAYMENTS_ENABLED && isPremiumTemplate(tpl.id) && !unlockedIds.includes(tpl.id) && (
-                          <span className="absolute top-1.5 left-1.5 inline-flex items-center gap-0.5 bg-emerald-700/90 text-white rounded-full px-1.5 py-0.5 text-[10px] font-bold">
-                            <Lock className="h-2.5 w-2.5" /> ₹{PREMIUM_PRICE_INR}
-                          </span>
-                        )}
-                      </span>
-                      <span className={`block px-2 py-1.5 text-[11px] font-semibold ${active ? "bg-emerald-700 text-white" : "bg-white text-slate-600"}`}>
-                        Design {tpl.id}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
+              <p className="text-[12.5px] text-slate-500 mb-1">Tap a design — your details apply automatically.</p>
+              <p className="text-[11.5px] text-slate-500 mb-4">
+                {PAYMENTS_ENABLED
+                  ? watermarkRemoved
+                    ? "Watermark removed from all free designs on this device. Premium designs are watermark-free."
+                    : `Free designs include a centered watermark. Remove it from all free designs for ₹${WATERMARK_REMOVAL_PRICE_INR}; premium designs (₹${PREMIUM_PRICE_INR}) are watermark-free.`
+                  : "All designs are free and include a centered watermark."}
+              </p>
 
               {/* Desktop: grid */}
               <div className="hidden lg:grid max-h-[62vh] overflow-y-auto grid-cols-3 gap-3 pr-1.5 custom-scrollbar">
@@ -1274,33 +1333,45 @@ export default function PreviewPage() {
 
       {/* Mobile sticky action bar */}
       <div className="fixed bottom-0 inset-x-0 z-50 md:hidden">
-        <div className="mx-3 mb-3 rounded-2xl bg-white/95 backdrop-blur border border-slate-200 shadow-[0_12px_40px_-12px_rgba(15,23,42,0.4)] p-2.5 flex gap-2.5" style={{ paddingBottom: "calc(0.625rem + env(safe-area-inset-bottom))" }}>
-          <button
-            onClick={() => {
-              localStorage.setItem('page', 'true');
-              router.push("/");
-            }}
-            className="flex-1 inline-flex items-center justify-center gap-1.5 h-12 rounded-xl border border-slate-300 text-[14px] font-semibold text-slate-800"
-          >
-            <Pencil className="w-4 h-4" /> Edit
-          </button>
-          <button
-            onClick={handleShare}
-            disabled={isSharing}
-            aria-label="Share biodata"
-            className="w-12 h-12 rounded-xl border border-slate-300 flex items-center justify-center text-slate-800 disabled:opacity-60"
-          >
-            {isSharing ? <Loader2 className="w-4 h-4 animate-spin" /> : <Share2 className="w-4 h-4" />}
-          </button>
-          <div className="flex-[1.4]">
-            <DownloadMenu
-              onPng={handleDownload}
-              onPdf={handleDownloadPdf}
-              pngBusy={isDownloading}
-              pdfBusy={isPdfBusy}
-              label="Download"
-              triggerClassName="w-full inline-flex items-center justify-center gap-1.5 h-12 rounded-xl bg-emerald-700 text-white text-[14px] font-semibold"
-            />
+        <div className="mx-3 mb-3 rounded-2xl bg-white/95 backdrop-blur border border-slate-200 shadow-[0_12px_40px_-12px_rgba(15,23,42,0.4)] p-2.5 flex flex-col gap-2" style={{ paddingBottom: "calc(0.625rem + env(safe-area-inset-bottom))" }}>
+          {PAYMENTS_ENABLED && !watermarkRemoved && !isPremiumTemplate(selectedTemplate.id) && (
+            <button
+              type="button"
+              onClick={() => setWatermarkPayOpen(true)}
+              className="w-full rounded-xl border border-amber-300 bg-amber-50 px-3 py-2.5 text-left text-[12px] font-semibold text-amber-950"
+            >
+              <span className="block">Remove watermark from all free designs · ₹{WATERMARK_REMOVAL_PRICE_INR}</span>
+              <span className="mt-0.5 block text-[10.5px] font-normal text-amber-900/75">One-time on this device</span>
+            </button>
+          )}
+          <div className="flex gap-2.5">
+            <button
+              onClick={() => {
+                localStorage.setItem('page', 'true');
+                router.push("/");
+              }}
+              className="flex-1 inline-flex items-center justify-center gap-1.5 h-12 rounded-xl border border-slate-300 text-[14px] font-semibold text-slate-800"
+            >
+              <Pencil className="w-4 h-4" /> Edit
+            </button>
+            <button
+              onClick={handleShare}
+              disabled={isSharing}
+              aria-label="Share biodata"
+              className="w-12 h-12 rounded-xl border border-slate-300 flex items-center justify-center text-slate-800 disabled:opacity-60"
+            >
+              {isSharing ? <Loader2 className="w-4 h-4 animate-spin" /> : <Share2 className="w-4 h-4" />}
+            </button>
+            <div className="flex-[1.4]">
+              <DownloadMenu
+                onPng={handleDownload}
+                onPdf={handleDownloadPdf}
+                pngBusy={isDownloading}
+                pdfBusy={isPdfBusy}
+                label="Download"
+                triggerClassName="w-full inline-flex items-center justify-center gap-1.5 h-12 rounded-xl bg-emerald-700 text-white text-[14px] font-semibold"
+              />
+            </div>
           </div>
         </div>
       </div>

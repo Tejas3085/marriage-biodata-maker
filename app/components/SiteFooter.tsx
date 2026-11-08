@@ -17,7 +17,7 @@ export default function SiteFooter() {
               </div>
             </div>
             <p className="mt-4 text-[13.5px] leading-relaxed max-w-xs text-slate-400">
-              Create elegant, print-ready marriage biodatas in 9 Indian languages. No signup, no watermark.
+              Create elegant, print-ready marriage biodatas in 9 Indian languages. No signup; remove the watermark from free designs for ₹30.
             </p>
             <p className="mt-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500">9 languages</p>
             <div className="mt-2 flex flex-wrap gap-1.5 max-w-xs">

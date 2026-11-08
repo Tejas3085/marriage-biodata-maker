@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import crypto from "crypto";
 import Razorpay from "razorpay";
-import { getTemplatePrice, isPremiumTemplate } from "@/app/preview/premium";
+import { getTemplatePrice, isPremiumTemplate, WATERMARK_REMOVAL_PRICE_INR, WATERMARK_REMOVAL_PRODUCT } from "@/app/preview/premium";
 
 export async function POST(req: NextRequest) {
   const keySecret = process.env.RAZORPAY_KEY_SECRET;
@@ -72,7 +72,25 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  if (body?.templateId !== undefined) {
+  if (body?.product === WATERMARK_REMOVAL_PRODUCT) {
+    try {
+      const razorpay = new Razorpay({ key_id: keyId, key_secret: keySecret });
+      const [order, payment] = await Promise.all([
+        razorpay.orders.fetch(orderId),
+        razorpay.payments.fetch(paymentId),
+      ]);
+      const expectedAmount = WATERMARK_REMOVAL_PRICE_INR * 100;
+      if (
+        order.id !== orderId || order.amount !== expectedAmount || order.currency !== "INR" ||
+        order.notes?.product !== WATERMARK_REMOVAL_PRODUCT || payment.order_id !== orderId ||
+        payment.amount !== expectedAmount || payment.currency !== "INR" || payment.status !== "captured"
+      ) {
+        return NextResponse.json({ success: false, error: "Payment does not match watermark removal or is not captured." }, { status: 400 });
+      }
+    } catch {
+      return NextResponse.json({ success: false, error: "Could not confirm payment with Razorpay." }, { status: 502 });
+    }
+  } else if (body?.templateId !== undefined) {
     const templateId = Number(body.templateId);
     if (!Number.isSafeInteger(templateId) || !isPremiumTemplate(templateId)) {
       return NextResponse.json({ success: false, error: "Invalid template ID." }, { status: 400 });

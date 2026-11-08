@@ -18,6 +18,7 @@ function loadRazorpayScript(): Promise<void> {
 
 export default function PayDialog({
   open,
+  productType = "template",
   templateId,
   templateName,
   priceInr,
@@ -25,8 +26,9 @@ export default function PayDialog({
   onPaid,
 }: {
   open: boolean;
-  templateId: number;
-  templateName: string;
+  productType?: "template" | "watermark";
+  templateId?: number;
+  templateName?: string;
   priceInr: number;
   onClose: () => void;
   onPaid: () => void;
@@ -62,8 +64,8 @@ export default function PayDialog({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           currency: "INR",
-          receipt: `tpl_${templateId}_${Date.now()}`,
-          templateId,
+          receipt: productType === "watermark" ? `wm_${Date.now()}` : `tpl_${templateId}_${Date.now()}`,
+          ...(productType === "watermark" ? { product: "watermark_removal" } : { templateId }),
         }),
       });
       const order = await orderRes.json();
@@ -78,7 +80,7 @@ export default function PayDialog({
         amount: order.amount,
         currency: order.currency || "INR",
         name: "Online Free Biodata Maker",
-        description: `Premium template — Design ${templateId}`,
+        description: productType === "watermark" ? "Remove biodata watermark" : `Premium template — Design ${templateId}`,
         order_id: order.order_id || order.orderId,
         theme: { color: "#45675d" },
         modal: {
@@ -99,7 +101,7 @@ export default function PayDialog({
                 razorpay_order_id: resp.razorpay_order_id,
                 razorpay_payment_id: resp.razorpay_payment_id,
                 razorpay_signature: resp.razorpay_signature,
-                templateId,
+                ...(productType === "watermark" ? { product: "watermark_removal" } : { templateId }),
               }),
             });
             const data = await verifyRes.json();
@@ -130,7 +132,7 @@ export default function PayDialog({
       className="fixed inset-0 z-[90] overflow-y-auto"
       role="dialog"
       aria-modal="true"
-      aria-label="Unlock premium template"
+      aria-label={productType === "watermark" ? "Remove biodata watermark" : "Unlock premium template"}
     >
       <button
         type="button"
@@ -142,7 +144,7 @@ export default function PayDialog({
         <div className="bg-emerald-950 text-white px-6 pt-6 pb-5">
           <div className="flex items-start justify-between">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-300/15 border border-amber-200/30 text-amber-200 text-[11px] font-semibold uppercase tracking-[0.14em]">
-              <Crown className="w-3.5 h-3.5" /> Premium design
+              <Crown className="w-3.5 h-3.5" /> {productType === "watermark" ? "Watermark removal" : "Premium design"}
             </span>
             <button
               type="button"
@@ -154,10 +156,10 @@ export default function PayDialog({
             </button>
           </div>
           <h2 className="mt-3 text-[22px] font-semibold tracking-tight">
-            Design {templateId} — {templateName}
+            {productType === "watermark" ? "Download without watermark" : `Design ${templateId} — ${templateName}`}
           </h2>
           <p className="mt-1 text-[13.5px] text-white/65">
-            One-time payment • yours forever on this device
+            {productType === "watermark" ? "One-time payment • removes watermark from all free designs on this device" : "One-time payment • yours forever on this device"}
           </p>
           <p className="mt-3 font-display text-4xl">₹{priceInr}</p>
         </div>
@@ -165,7 +167,7 @@ export default function PayDialog({
         <div className="px-6 py-5">
           <ul className="space-y-2 text-[13.5px] text-slate-600">
             <li className="flex items-center gap-2"><Check className="w-4 h-4 text-emerald-600 shrink-0" strokeWidth={3} /> HD PNG + A4 PDF downloads, no watermark</li>
-            <li className="flex items-center gap-2"><Check className="w-4 h-4 text-emerald-600 shrink-0" strokeWidth={3} /> All your current details applied instantly</li>
+            {productType === "template" && <li className="flex items-center gap-2"><Check className="w-4 h-4 text-emerald-600 shrink-0" strokeWidth={3} /> All your current details applied instantly</li>}
             <li className="flex items-center gap-2"><Check className="w-4 h-4 text-emerald-600 shrink-0" strokeWidth={3} /> UPI, cards &amp; netbanking accepted</li>
           </ul>
 

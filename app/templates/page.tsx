@@ -46,7 +46,7 @@ export default function TemplatesPage() {
         </nav>
         <h1 className="text-3xl md:text-[40px] font-semibold tracking-tight">Marriage biodata templates</h1>
         <p className="mt-3 max-w-2xl text-slate-600 text-[15.5px] leading-relaxed">
-          Preview every design before choosing. Free designs download at no cost; selected premium designs are ₹15 each, one-time. All are formatted for A4 printing and sharing.
+          Preview every design before choosing. Free designs download at no cost; selected premium designs are ₹49 each, one-time. All are formatted for A4 printing and sharing.
         </p>
         <div className="mt-8 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
           {TEMPLATES.map((t) => (
