@@ -73,22 +73,24 @@ export default function HomePage() {
         <section className="home-hero">
           <div className="home-container home-hero-grid">
             <div className="home-hero-copy">
-              <p className="home-eyebrow"><span /> A beautiful beginning starts here</p>
+              <p className="home-eyebrow"><span /> Create a polished marriage biodata</p>
               <h1><span className="home-hero-title-accent">Free marriage<br className="hidden lg:block" /> biodata maker.</span><br /><em>Made to feel like you.</em></h1>
-              <p className="home-intro">Create your marriage biodata online with a design that feels like you. Add your details in English, Hindi or Marathi, and download a print-ready PDF or PNG—free, with no signup.</p>
+              <p className="home-intro">Add your details in English, Hindi or Marathi, choose a design, and download a print-ready PDF or PNG. Free to use, with no signup.</p>
               <div className="home-actions">
                 <button className="home-button" onClick={start}>Create my biodata <ArrowRight size={18} /></button>
                 <a className="home-button home-button-secondary" href="#templates">Explore templates <LayoutTemplate size={17} /></a>
               </div>
-              <p className="home-reassurance"><Check size={15} /> Free templates available <span>·</span> No signup needed</p>
+              <p className="home-reassurance"><Check size={15} /> 36 designs <span>·</span> 3 languages <span>·</span> No signup</p>
               <div className="home-hero-bottom"><ShieldCheck size={22} /><p><strong>Your story. Your choice.</strong><br />You decide which details to include and share.</p></div>
             </div>
             <div className="home-preview-area">
               <div className="home-preview-orbit" aria-hidden="true" />
-              <div className="home-preview-label"><Flower2 size={16} strokeWidth={1.7} /> Made for your next chapter</div>
+              <div className="home-preview-label"><Flower2 size={16} strokeWidth={1.7} /> Explore three sample designs</div>
+              <div className="home-paper home-paper-demo home-paper-demo-left"><Image src="/templates/design-2.webp" alt="Royal blue marriage biodata template demo" width={1200} height={1900} sizes="(max-width: 767px) 38vw, 220px" /></div>
+              <div className="home-paper home-paper-demo home-paper-demo-right"><Image src="/templates/design-4.webp" alt="Traditional frame marriage biodata template demo" width={1200} height={1900} sizes="(max-width: 767px) 38vw, 220px" /></div>
               <div className="home-paper"><Image src="/templates/design-1.webp" alt="Example of a completed Marathi marriage biodata with a traditional decorative border" width={1200} height={1900} priority sizes="(max-width: 640px) 72vw, 345px" /></div>
               <div className="home-preview-note"><span className="home-note-icon"><Check size={15} /></span><div><strong>Ready to share</strong><p>A4 PDF · High-resolution PNG</p></div></div>
-              <p className="home-sample-caption">Sample biodata · Your details make it yours</p>
+              <p className="home-sample-caption">Traditional · Royal blue · Classic maroon</p>
             </div>
           </div>
         </section>
