@@ -17,11 +17,11 @@ export default function SiteFooter() {
               </div>
             </div>
             <p className="mt-4 text-[13.5px] leading-relaxed max-w-xs text-slate-400">
-              Create elegant, print-ready marriage biodatas in 9 Indian languages. No signup; remove the watermark from free designs for ₹30.
+              Create elegant, print-ready marriage biodatas in English, Hindi or Marathi. No signup; remove the watermark from free designs for ₹30.
             </p>
-            <p className="mt-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500">9 languages</p>
+            <p className="mt-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500">3 languages</p>
             <div className="mt-2 flex flex-wrap gap-1.5 max-w-xs">
-              {["English", "हिन्दी", "मराठी", "தமிழ்", "తెలుగు", "বাংলা", "ગુજરાતી", "ಕನ್ನಡ", "ਪੰਜਾਬੀ"].map((l) => (
+              {["English", "हिन्दी", "मराठी"].map((l) => (
                 <span key={l} className="px-2 py-1 rounded-md bg-white border border-[#dce6e0] text-[11px] font-medium text-slate-600">{l}</span>
               ))}
             </div>
@@ -32,8 +32,6 @@ export default function SiteFooter() {
             <ul className="mt-4 space-y-2.5 text-[13.5px]">
               <li><Link href="/marathi-biodata-maker" className="hover:text-slate-900 transition">Marathi Biodata (मराठी)</Link></li>
               <li><Link href="/hindi-biodata-maker" className="hover:text-slate-900 transition">Hindi Biodata (हिन्दी)</Link></li>
-              <li><Link href="/gujarati-biodata-maker" className="hover:text-slate-900 transition">Gujarati Biodata (ગુજરાતી)</Link></li>
-              <li><Link href="/bengali-biodata-maker" className="hover:text-slate-900 transition">Bengali Biodata (বাংলা)</Link></li>
               <li><Link href="/biodata-for-marriage-girl" className="hover:text-slate-900 transition">Biodata for Girls</Link></li>
               <li><Link href="/biodata-for-marriage-boy" className="hover:text-slate-900 transition">Biodata for Boys</Link></li>
             </ul>

@@ -17,12 +17,6 @@ interface Field { label: string; value: string; }
 const LANG_FONT_STACKS: Record<string, string> = {
   hi: '"Noto Sans Devanagari", "Inter"',
   mr: '"Noto Sans Devanagari", "Inter"',
-  ta: '"Noto Sans Tamil", "Inter"',
-  te: '"Noto Sans Telugu", "Inter"',
-  bn: '"Noto Sans Bengali", "Inter"',
-  gu: '"Noto Sans Gujarati", "Inter"',
-  kn: '"Noto Sans Kannada", "Inter"',
-  pa: '"Noto Sans Gurmukhi", "Inter"',
 };
 
 function langFont(language: string): string {
@@ -324,81 +318,81 @@ export default function PreviewPage() {
 
   const templates: Template[] = [
     // ELEGANT BASE (1, 2, 3)
-    { id: 1, name: "Elegant", img: "/templates/t1.jpg", textColor: "#212121ff", backgroundColor: "#fff", lineHeightFactor: 1.26, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.11, labelFontSize: 0.028, godTitleColor: "#ae239cff", sectionTitleColor: "#FF8F00", userPhotomarginLeft: 0.07, labelMarginBottom: 0 },
+    { id: 1, name: "Elegant", img: "/templates/design-1.webp", textColor: "#212121ff", backgroundColor: "#fff", lineHeightFactor: 1.26, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.11, labelFontSize: 0.028, godTitleColor: "#ae239cff", sectionTitleColor: "#FF8F00", userPhotomarginLeft: 0.07, labelMarginBottom: 0 },
 
-    { id: 2, name: "Elegant", img: "/templates/t2.jpg", textColor: "#212121ff", backgroundColor: "#fff", lineHeightFactor: 1.30, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.11, labelFontSize: 0.028, godTitleColor: "#4155b8ff", sectionTitleColor: "#FF8F00", userPhotomarginLeft: 0.09, labelMarginBottom: 0 },
+    { id: 2, name: "Elegant", img: "/templates/design-2.webp", textColor: "#212121ff", backgroundColor: "#fff", lineHeightFactor: 1.30, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.11, labelFontSize: 0.028, godTitleColor: "#4155b8ff", sectionTitleColor: "#FF8F00", userPhotomarginLeft: 0.09, labelMarginBottom: 0 },
 
     // ELEGANT 1 SERIES
-    { id: 4, name: "Elegant 1", img: "/templates/t4.jpg", textColor: "#212121ff", backgroundColor: "#fff", lineHeightFactor: 1.27, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.11, labelFontSize: 0.028, godTitleColor: "#4A148C", sectionTitleColor: "#FF8F00", userPhotomarginLeft: 0.08, labelMarginBottom: 0 },
+    { id: 4, name: "Elegant 1", img: "/templates/design-4.webp", textColor: "#212121ff", backgroundColor: "#fff", lineHeightFactor: 1.27, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.11, labelFontSize: 0.028, godTitleColor: "#4A148C", sectionTitleColor: "#FF8F00", userPhotomarginLeft: 0.08, labelMarginBottom: 0 },
 
-    { id: 5, name: "Elegant 1", img: "/templates/t5.jpg", textColor: "#212121ff", backgroundColor: "#fff", lineHeightFactor: 1.27, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.11, labelFontSize: 0.028, godTitleColor: "#4A148C", sectionTitleColor: "#FF8F00", userPhotomarginLeft: 0.10, labelMarginBottom: 0 },
+    { id: 5, name: "Elegant 1", img: "/templates/design-5.webp", textColor: "#212121ff", backgroundColor: "#fff", lineHeightFactor: 1.27, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.11, labelFontSize: 0.028, godTitleColor: "#4A148C", sectionTitleColor: "#FF8F00", userPhotomarginLeft: 0.10, labelMarginBottom: 0 },
 
-    { id: 6, name: "Elegant 1", img: "/templates/t6.jpg", textColor: "#212121ff", backgroundColor: "#fff", lineHeightFactor: 1.30, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.11, labelFontSize: 0.028, godTitleColor: "#4A148C", sectionTitleColor: "#FF8F00", userPhotomarginLeft: 0.05, labelMarginBottom: 0 },
+    { id: 6, name: "Elegant 1", img: "/templates/design-6.webp", textColor: "#212121ff", backgroundColor: "#fff", lineHeightFactor: 1.30, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.11, labelFontSize: 0.028, godTitleColor: "#4A148C", sectionTitleColor: "#FF8F00", userPhotomarginLeft: 0.05, labelMarginBottom: 0 },
 
     // ELEGANT 2
-    { id: 7, name: "Elegant 2", img: "/templates/t7.jpg", textColor: "#212121ff", backgroundColor: "#fff", lineHeightFactor: 1.27, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.11, labelFontSize: 0.028, godTitleColor: "#4A148C", sectionTitleColor: "#FF8F00", userPhotomarginLeft: 0.09, labelMarginBottom: 0 },
+    { id: 7, name: "Elegant 2", img: "/templates/design-7.webp", textColor: "#212121ff", backgroundColor: "#fff", lineHeightFactor: 1.27, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.11, labelFontSize: 0.028, godTitleColor: "#4A148C", sectionTitleColor: "#FF8F00", userPhotomarginLeft: 0.09, labelMarginBottom: 0 },
 
     // ELEGANT 3
-    { id: 8, name: "Elegant 3", img: "/templates/t8.jpg", textColor: "#212121", backgroundColor: "#fff", lineHeightFactor: 1.10, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.11, labelFontSize: 0.028, godTitleColor: "#4B0082", sectionTitleColor: "#CD853F", userPhotomarginLeft: 0.08, labelMarginBottom: 0 },
+    { id: 8, name: "Elegant 3", img: "/templates/design-8.webp", textColor: "#212121", backgroundColor: "#fff", lineHeightFactor: 1.10, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.11, labelFontSize: 0.028, godTitleColor: "#4B0082", sectionTitleColor: "#CD853F", userPhotomarginLeft: 0.08, labelMarginBottom: 0 },
 
     // ELEGANT 4
-    { id: 9, name: "Elegant 4", img: "/templates/t9.jpg", textColor: "#212121", backgroundColor: "#fff", lineHeightFactor: 1.10, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.12, labelFontSize: 0.028, godTitleColor: "#4A148C", sectionTitleColor: "#FF8F00", userPhotomarginLeft: 0.09, labelMarginBottom: 0 },
+    { id: 9, name: "Elegant 4", img: "/templates/design-9.webp", textColor: "#212121", backgroundColor: "#fff", lineHeightFactor: 1.10, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.12, labelFontSize: 0.028, godTitleColor: "#4A148C", sectionTitleColor: "#FF8F00", userPhotomarginLeft: 0.09, labelMarginBottom: 0 },
 
     // ELEGANT 5
-    { id: 10, name: "Elegant 5", img: "/templates/t10.jpg", textColor: "#212121", backgroundColor: "#fff", lineHeightFactor: 1.22, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.12, labelFontSize: 0.028, godTitleColor: "#4A148C", sectionTitleColor: "#FF8F00", userPhotomarginLeft: 0.09, labelMarginBottom: 0 },
+    { id: 10, name: "Elegant 5", img: "/templates/design-10.webp", textColor: "#212121", backgroundColor: "#fff", lineHeightFactor: 1.22, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.12, labelFontSize: 0.028, godTitleColor: "#4A148C", sectionTitleColor: "#FF8F00", userPhotomarginLeft: 0.09, labelMarginBottom: 0 },
 
     // ELEGANT 6
-    { id: 11, name: "Elegant 6", img: "/templates/t11.jpg", textColor: "#212121", backgroundColor: "#fff", lineHeightFactor: 1.20, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.12, labelFontSize: 0.028, godTitleColor: "#191970", sectionTitleColor: "#7eb0e1", userPhotomarginLeft: 0.09, labelMarginBottom: 0 },
+    { id: 11, name: "Elegant 6", img: "/templates/design-11.webp", textColor: "#212121", backgroundColor: "#fff", lineHeightFactor: 1.20, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.12, labelFontSize: 0.028, godTitleColor: "#191970", sectionTitleColor: "#7eb0e1", userPhotomarginLeft: 0.09, labelMarginBottom: 0 },
 
     // ELEGANT 7
-    { id: 12, name: "Elegant 7", img: "/templates/t12.jpg", textColor: "#212121", backgroundColor: "#fff", lineHeightFactor: 1.10, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.12, labelFontSize: 0.028, godTitleColor: "#8B0000", sectionTitleColor: "#DAA520", userPhotomarginLeft: 0.09, labelMarginBottom: 0 },
+    { id: 12, name: "Elegant 7", img: "/templates/design-12.webp", textColor: "#212121", backgroundColor: "#fff", lineHeightFactor: 1.10, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.12, labelFontSize: 0.028, godTitleColor: "#8B0000", sectionTitleColor: "#DAA520", userPhotomarginLeft: 0.09, labelMarginBottom: 0 },
 
     // ELEGANT 8
-    { id: 13, name: "Elegant 8", img: "/templates/t13.jpg", textColor: "#212121", backgroundColor: "#fff", lineHeightFactor: 1.10, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.11, labelFontSize: 0.028, godTitleColor: "#00008B", sectionTitleColor: "#B8860B", userPhotomarginLeft: 0.09, labelMarginBottom: 0 },
+    { id: 13, name: "Elegant 8", img: "/templates/design-13.webp", textColor: "#212121", backgroundColor: "#fff", lineHeightFactor: 1.10, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.11, labelFontSize: 0.028, godTitleColor: "#00008B", sectionTitleColor: "#B8860B", userPhotomarginLeft: 0.09, labelMarginBottom: 0 },
 
     // ELEGANT 9
-    { id: 14, name: "Elegant 9", img: "/templates/t14.jpg", textColor: "#212121", backgroundColor: "#fff", lineHeightFactor: 1.15, godMarginTop: 0.05, labelsLeftPadding: 0.13, labelFontSize: 0.028, godTitleColor: "#4A148C", sectionTitleColor: "#FF8F00", userPhotomarginLeft: 0.10, labelMarginBottom: 0 },
+    { id: 14, name: "Elegant 9", img: "/templates/design-14.webp", textColor: "#212121", backgroundColor: "#fff", lineHeightFactor: 1.15, godMarginTop: 0.05, labelsLeftPadding: 0.13, labelFontSize: 0.028, godTitleColor: "#4A148C", sectionTitleColor: "#FF8F00", userPhotomarginLeft: 0.10, labelMarginBottom: 0 },
 
     // ELEGANT 10
-    { id: 15, name: "Elegant 10", img: "/templates/t15.jpg", textColor: "#212121", backgroundColor: "#fff", lineHeightFactor: 1.10, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.12, labelFontSize: 0.028, godTitleColor: "#4A148C", sectionTitleColor: "#FF8F00", userPhotomarginLeft: 0.09, labelMarginBottom: 0 },
+    { id: 15, name: "Elegant 10", img: "/templates/design-15.webp", textColor: "#212121", backgroundColor: "#fff", lineHeightFactor: 1.10, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.12, labelFontSize: 0.028, godTitleColor: "#4A148C", sectionTitleColor: "#FF8F00", userPhotomarginLeft: 0.09, labelMarginBottom: 0 },
 
     // ELEGANT 11
-    { id: 16, name: "Elegant 11", img: "/templates/t16.jpg", textColor: "#212121ff", backgroundColor: "#fff", lineHeightFactor: 1.10, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.12, labelFontSize: 0.028, godTitleColor: "#3f9e5bff", sectionTitleColor: "#ccc310ff", userPhotomarginLeft: 0.07, labelMarginBottom: 0 },
+    { id: 16, name: "Elegant 11", img: "/templates/design-16.webp", textColor: "#212121ff", backgroundColor: "#fff", lineHeightFactor: 1.10, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.12, labelFontSize: 0.028, godTitleColor: "#3f9e5bff", sectionTitleColor: "#ccc310ff", userPhotomarginLeft: 0.07, labelMarginBottom: 0 },
 
     // ELEGANT 12
-    { id: 17, name: "Elegant 12", img: "/templates/t17.jpg", textColor: "#212121", backgroundColor: "#fff", lineHeightFactor: 1.28, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.12, labelFontSize: 0.028, godTitleColor: "#212121", sectionTitleColor: "#757575", userPhotomarginLeft: 0.07, labelMarginBottom: 0 },
+    { id: 17, name: "Elegant 12", img: "/templates/design-17.webp", textColor: "#212121", backgroundColor: "#fff", lineHeightFactor: 1.28, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.12, labelFontSize: 0.028, godTitleColor: "#212121", sectionTitleColor: "#757575", userPhotomarginLeft: 0.07, labelMarginBottom: 0 },
 
     // ELEGANT 13
-    { id: 18, name: "Elegant 13", img: "/templates/t18.jpg", textColor: "#212121", backgroundColor: "#fff", lineHeightFactor: 1.12, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.12, labelFontSize: 0.028, godTitleColor: "#4A148C", sectionTitleColor: "#FF8F00", userPhotomarginLeft: 0.09, labelMarginBottom: 0 },
+    { id: 18, name: "Elegant 13", img: "/templates/design-18.webp", textColor: "#212121", backgroundColor: "#fff", lineHeightFactor: 1.12, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.12, labelFontSize: 0.028, godTitleColor: "#4A148C", sectionTitleColor: "#FF8F00", userPhotomarginLeft: 0.09, labelMarginBottom: 0 },
 
     // ELEGANT 14 (t19)
-    { id: 19, name: "Elegant 14", img: "/templates/t19.jpg", textColor: "#212121", backgroundColor: "#fff", lineHeightFactor: 1.25, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.09, labelFontSize: 0.028, godTitleColor: "#4A148C", sectionTitleColor: "#FF8F00", userPhotomarginLeft: 0.06, labelMarginBottom: 0 },
+    { id: 19, name: "Elegant 14", img: "/templates/design-19.webp", textColor: "#212121", backgroundColor: "#fff", lineHeightFactor: 1.25, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.09, labelFontSize: 0.028, godTitleColor: "#4A148C", sectionTitleColor: "#FF8F00", userPhotomarginLeft: 0.06, labelMarginBottom: 0 },
 
     // ELEGANT 15
-    { id: 20, name: "Elegant 15", img: "/templates/t20.jpg", textColor: "#212121", backgroundColor: "#fff", lineHeightFactor: 1.22, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.13, labelFontSize: 0.028, godTitleColor: "#4A148C", sectionTitleColor: "#FF8F00", userPhotomarginLeft: 0.06, labelMarginBottom: 0 },
+    { id: 20, name: "Elegant 15", img: "/templates/design-20.webp", textColor: "#212121", backgroundColor: "#fff", lineHeightFactor: 1.22, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.13, labelFontSize: 0.028, godTitleColor: "#4A148C", sectionTitleColor: "#FF8F00", userPhotomarginLeft: 0.06, labelMarginBottom: 0 },
 
     // ELEGANT 16
-    { id: 21, name: "Elegant 16", img: "/templates/t21.jpg", textColor: "#212121", backgroundColor: "#fff", lineHeightFactor: 1.22, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.12, labelFontSize: 0.028, godTitleColor: "#4A148C", sectionTitleColor: "#FF8F00", userPhotomarginLeft: 0.07, labelMarginBottom: 0 },
+    { id: 21, name: "Elegant 16", img: "/templates/design-21.webp", textColor: "#212121", backgroundColor: "#fff", lineHeightFactor: 1.22, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.12, labelFontSize: 0.028, godTitleColor: "#4A148C", sectionTitleColor: "#FF8F00", userPhotomarginLeft: 0.07, labelMarginBottom: 0 },
 
     // ELEGANT 17
-    { id: 22, name: "Elegant 17", img: "/templates/t22.jpg", textColor: "#212121", backgroundColor: "#fff", lineHeightFactor: 1.20, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.11, labelFontSize: 0.028, godTitleColor: "#4A148C", sectionTitleColor: "#FF8F00", userPhotomarginLeft: 0.09, labelMarginBottom: 0 },
-    { id: 23, name: "Elegant 17", img: "/templates/t23.jpg", textColor: "#212121", backgroundColor: "#fff", lineHeightFactor: 1.20, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.11, labelFontSize: 0.028, godTitleColor: "#4A148C", sectionTitleColor: "#FF8F00", userPhotomarginLeft: 0.09, labelMarginBottom: 0 },
-    { id: 24, name: "Elegant 17", img: "/templates/t24.jpg", textColor: "#212121", backgroundColor: "#fff", lineHeightFactor: 1.20, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.11, labelFontSize: 0.028, godTitleColor: "#4A148C", sectionTitleColor: "#FF8F00", userPhotomarginLeft: 0.09, labelMarginBottom: 0 },
-    { id: 25, name: "Elegant 17", img: "/templates/t25.jpg", textColor: "#212121", backgroundColor: "#fff", lineHeightFactor: 1.20, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.11, labelFontSize: 0.028, godTitleColor: "#4A148C", sectionTitleColor: "#FF8F00", userPhotomarginLeft: 0.09, labelMarginBottom: 0 },
-    { id: 26, name: "Elegant 17", img: "/templates/t26.jpg", textColor: "#212121", backgroundColor: "#fff", lineHeightFactor: 1.20, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.11, labelFontSize: 0.028, godTitleColor: "#4A148C", sectionTitleColor: "#FF8F00", userPhotomarginLeft: 0.09, labelMarginBottom: 0 },
-    { id: 27, name: "Elegant 17", img: "/templates/t27.jpg", textColor: "#212121", backgroundColor: "#fff", lineHeightFactor: 1.20, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.11, labelFontSize: 0.028, godTitleColor: "#4A148C", sectionTitleColor: "#FF8F00", userPhotomarginLeft: 0.09, labelMarginBottom: 0 },
-    { id: 28, name: "Elegant 17", img: "/templates/t28.jpg", textColor: "#212121", backgroundColor: "#fff", lineHeightFactor: 1.20, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.11, labelFontSize: 0.028, godTitleColor: "#4A148C", sectionTitleColor: "#FF8F00", userPhotomarginLeft: 0.09, labelMarginBottom: 0 },
-    { id: 29, name: "Elegant 17", img: "/templates/t29.jpg", textColor: "#212121", backgroundColor: "#fff", lineHeightFactor: 1.20, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.11, labelFontSize: 0.028, godTitleColor: "#4A148C", sectionTitleColor: "#FF8F00", userPhotomarginLeft: 0.09, labelMarginBottom: 0 },
-    { id: 30, name: "Elegant 17", img: "/templates/t30.jpg", textColor: "#212121", backgroundColor: "#fff", lineHeightFactor: 1.20, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.11, labelFontSize: 0.028, godTitleColor: "#4A148C", sectionTitleColor: "#FF8F00", userPhotomarginLeft: 0.09, labelMarginBottom: 0 },
-    { id: 31, name: "Elegant 17", img: "/templates/t31.jpg", textColor: "#212121", backgroundColor: "#fff", lineHeightFactor: 1.20, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.11, labelFontSize: 0.028, godTitleColor: "#4A148C", sectionTitleColor: "#FF8F00", userPhotomarginLeft: 0.09, labelMarginBottom: 0 },
-    { id: 32, name: "Elegant 17", img: "/templates/t32.jpg", textColor: "#212121", backgroundColor: "#fff", lineHeightFactor: 1.20, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.11, labelFontSize: 0.028, godTitleColor: "#4A148C", sectionTitleColor: "#FF8F00", userPhotomarginLeft: 0.09, labelMarginBottom: 0 },
-    { id: 33, name: "Elegant 17", img: "/templates/t33.jpg", textColor: "#212121", backgroundColor: "#fff", lineHeightFactor: 1.20, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.11, labelFontSize: 0.028, godTitleColor: "#4A148C", sectionTitleColor: "#FF8F00", userPhotomarginLeft: 0.09, labelMarginBottom: 0 },
-    { id: 34, name: "Elegant 17", img: "/templates/t34.jpg", textColor: "#212121", backgroundColor: "#fff", lineHeightFactor: 1.20, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.11, labelFontSize: 0.028, godTitleColor: "#4A148C", sectionTitleColor: "#FF8F00", userPhotomarginLeft: 0.09, labelMarginBottom: 0 },
-    { id: 35, name: "Elegant 17", img: "/templates/t35.jpg", textColor: "#212121", backgroundColor: "#fff", lineHeightFactor: 1.20, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.11, labelFontSize: 0.028, godTitleColor: "#4A148C", sectionTitleColor: "#FF8F00", userPhotomarginLeft: 0.09, labelMarginBottom: 0 },
+    { id: 22, name: "Elegant 17", img: "/templates/design-22.webp", textColor: "#212121", backgroundColor: "#fff", lineHeightFactor: 1.20, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.11, labelFontSize: 0.028, godTitleColor: "#4A148C", sectionTitleColor: "#FF8F00", userPhotomarginLeft: 0.09, labelMarginBottom: 0 },
+    { id: 23, name: "Elegant 17", img: "/templates/design-23.webp", textColor: "#212121", backgroundColor: "#fff", lineHeightFactor: 1.20, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.11, labelFontSize: 0.028, godTitleColor: "#4A148C", sectionTitleColor: "#FF8F00", userPhotomarginLeft: 0.09, labelMarginBottom: 0 },
+    { id: 24, name: "Elegant 17", img: "/templates/design-24.webp", textColor: "#212121", backgroundColor: "#fff", lineHeightFactor: 1.20, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.11, labelFontSize: 0.028, godTitleColor: "#4A148C", sectionTitleColor: "#FF8F00", userPhotomarginLeft: 0.09, labelMarginBottom: 0 },
+    { id: 25, name: "Elegant 17", img: "/templates/design-25.webp", textColor: "#212121", backgroundColor: "#fff", lineHeightFactor: 1.20, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.11, labelFontSize: 0.028, godTitleColor: "#4A148C", sectionTitleColor: "#FF8F00", userPhotomarginLeft: 0.09, labelMarginBottom: 0 },
+    { id: 26, name: "Elegant 17", img: "/templates/design-26.webp", textColor: "#212121", backgroundColor: "#fff", lineHeightFactor: 1.20, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.11, labelFontSize: 0.028, godTitleColor: "#4A148C", sectionTitleColor: "#FF8F00", userPhotomarginLeft: 0.09, labelMarginBottom: 0 },
+    { id: 27, name: "Elegant 17", img: "/templates/design-27.webp", textColor: "#212121", backgroundColor: "#fff", lineHeightFactor: 1.20, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.11, labelFontSize: 0.028, godTitleColor: "#4A148C", sectionTitleColor: "#FF8F00", userPhotomarginLeft: 0.09, labelMarginBottom: 0 },
+    { id: 28, name: "Elegant 17", img: "/templates/design-28.webp", textColor: "#212121", backgroundColor: "#fff", lineHeightFactor: 1.20, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.11, labelFontSize: 0.028, godTitleColor: "#4A148C", sectionTitleColor: "#FF8F00", userPhotomarginLeft: 0.09, labelMarginBottom: 0 },
+    { id: 29, name: "Elegant 17", img: "/templates/design-29.webp", textColor: "#212121", backgroundColor: "#fff", lineHeightFactor: 1.20, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.11, labelFontSize: 0.028, godTitleColor: "#4A148C", sectionTitleColor: "#FF8F00", userPhotomarginLeft: 0.09, labelMarginBottom: 0 },
+    { id: 30, name: "Elegant 17", img: "/templates/design-30.webp", textColor: "#212121", backgroundColor: "#fff", lineHeightFactor: 1.20, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.11, labelFontSize: 0.028, godTitleColor: "#4A148C", sectionTitleColor: "#FF8F00", userPhotomarginLeft: 0.09, labelMarginBottom: 0 },
+    { id: 31, name: "Elegant 17", img: "/templates/design-31.webp", textColor: "#212121", backgroundColor: "#fff", lineHeightFactor: 1.20, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.11, labelFontSize: 0.028, godTitleColor: "#4A148C", sectionTitleColor: "#FF8F00", userPhotomarginLeft: 0.09, labelMarginBottom: 0 },
+    { id: 32, name: "Elegant 17", img: "/templates/design-32.webp", textColor: "#212121", backgroundColor: "#fff", lineHeightFactor: 1.20, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.11, labelFontSize: 0.028, godTitleColor: "#4A148C", sectionTitleColor: "#FF8F00", userPhotomarginLeft: 0.09, labelMarginBottom: 0 },
+    { id: 33, name: "Elegant 17", img: "/templates/design-33.webp", textColor: "#212121", backgroundColor: "#fff", lineHeightFactor: 1.20, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.11, labelFontSize: 0.028, godTitleColor: "#4A148C", sectionTitleColor: "#FF8F00", userPhotomarginLeft: 0.09, labelMarginBottom: 0 },
+    { id: 34, name: "Elegant 17", img: "/templates/design-34.webp", textColor: "#212121", backgroundColor: "#fff", lineHeightFactor: 1.20, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.11, labelFontSize: 0.028, godTitleColor: "#4A148C", sectionTitleColor: "#FF8F00", userPhotomarginLeft: 0.09, labelMarginBottom: 0 },
+    { id: 35, name: "Elegant 17", img: "/templates/design-35.webp", textColor: "#212121", backgroundColor: "#fff", lineHeightFactor: 1.20, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.11, labelFontSize: 0.028, godTitleColor: "#4A148C", sectionTitleColor: "#FF8F00", userPhotomarginLeft: 0.09, labelMarginBottom: 0 },
 
     // HERITAGE MAROON-GOLD SERIES (SVG frames, 600x950)
-    { id: 36, name: "Royal Maroon", img: "/templates/t36.svg", textColor: "#3b2a1e", backgroundColor: "#fffdf8", lineHeightFactor: 1.22, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.12, labelFontSize: 0.028, godTitleColor: "#7f1d1d", sectionTitleColor: "#b45309", userPhotomarginLeft: 0.10, labelMarginBottom: 0 },
-    { id: 37, name: "Golden Mandala", img: "/templates/t37.svg", textColor: "#3b2a1e", backgroundColor: "#fef9ef", lineHeightFactor: 1.22, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.13, labelFontSize: 0.028, godTitleColor: "#7f1d1d", sectionTitleColor: "#b45309", userPhotomarginLeft: 0.11, labelMarginBottom: 0 },
+    { id: 36, name: "Royal Maroon", img: "/templates/design-36.webp", textColor: "#3b2a1e", backgroundColor: "#fffdf8", lineHeightFactor: 1.22, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.12, labelFontSize: 0.028, godTitleColor: "#7f1d1d", sectionTitleColor: "#b45309", userPhotomarginLeft: 0.10, labelMarginBottom: 0 },
+    { id: 37, name: "Golden Mandala", img: "/templates/design-37.webp", textColor: "#3b2a1e", backgroundColor: "#fef9ef", lineHeightFactor: 1.22, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.13, labelFontSize: 0.028, godTitleColor: "#7f1d1d", sectionTitleColor: "#b45309", userPhotomarginLeft: 0.11, labelMarginBottom: 0 },
 
   ];
 
@@ -433,11 +427,11 @@ export default function PreviewPage() {
     // cache key is the original src string
     if (cache.has(src)) return cache.get(src)!;
 
-    // Build variants to try: prefer AVIF, then WEBP, then original
+    // Try the configured URL first so .webp/.svg assets don't trigger avoidable 404s
     const tryVariants = (url: string) => {
       const ext = url.substring(url.lastIndexOf('.'));
       const base = url.substring(0, url.lastIndexOf('.'));
-      return [`${base}.jpg`, `${base}.png`, `${base}${ext}`];
+      return Array.from(new Set([url, `${base}.jpg`, `${base}.png`, `${base}${ext}`]));
     };
 
     const variants = tryVariants(src);
@@ -566,9 +560,17 @@ export default function PreviewPage() {
   // Draw only the frame/background (no content). Keeps frame at native size so we can scale content separately.
   const drawFrame = (ctx: CanvasRenderingContext2D, width: number, height: number, frameImg: HTMLImageElement | null) => {
     if (!selectedTemplate) return;
-    ctx.fillStyle = selectedTemplate.backgroundColor || "#fff";
+    const pageColor = selectedTemplate.backgroundColor || "#fff";
+    ctx.fillStyle = pageColor;
     ctx.fillRect(0, 0, width, height);
     if (frameImg && frameImg.src) ctx.drawImage(frameImg, 0, 0, width, height);
+
+    // Template preview images include example biodata text. Clear the inner page
+    // before drawing the user's content so those sample values cannot show through.
+    const insetX = width * 0.05;
+    const insetY = height * 0.045;
+    ctx.fillStyle = pageColor;
+    ctx.fillRect(insetX, insetY, width - insetX * 2, height - insetY * 2);
   };
 
   // Draw or measure content (everything except the frame). When dryRun === true we only measure and do not paint.

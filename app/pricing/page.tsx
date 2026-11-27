@@ -31,16 +31,6 @@ export default function PricingPage() {
             <Link href="/#create" className="mt-4 inline-flex h-11 items-center justify-center gap-2 rounded-full bg-white text-slate-900 font-semibold text-[14px]">Start creating <ArrowRight className="w-4 h-4" /></Link>
           </div>
         </div>
-        <div className="mt-5 rounded-3xl border border-amber-200 bg-amber-50/60 p-6 sm:p-7 text-left flex flex-col sm:flex-row sm:items-center gap-4">
-          <div className="flex-1">
-            <h2 className="font-semibold text-[16px]">Razorpay Standard Web Checkout</h2>
-            <p className="mt-1.5 text-[13.5px] text-slate-600 leading-relaxed">Experience our integrated Razorpay payment gateway with instant order creation, payment modal, and cryptographic signature verification.</p>
-          </div>
-          <div className="flex flex-wrap gap-2.5 shrink-0">
-            <Link href="/checkout" className="inline-flex h-11 items-center justify-center gap-2 px-5 rounded-full bg-emerald-900 text-white font-semibold text-[14px] hover:bg-emerald-800 transition">Test Checkout <ArrowRight className="w-4 h-4" /></Link>
-            <Link href="/preview" className="inline-flex h-11 items-center justify-center gap-2 px-5 rounded-full border border-slate-300 bg-white text-slate-800 font-semibold text-[14px] hover:bg-slate-50 transition">Preview Gallery</Link>
-          </div>
-        </div>
       </section>
       <FooterPage />
     </main>

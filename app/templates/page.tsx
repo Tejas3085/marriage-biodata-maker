@@ -4,7 +4,9 @@ import { ArrowRight } from "lucide-react";
 import TemplateCard from "./TemplateCard";
 import Header from "../components/SiteHeader";
 import FooterPage from "../components/SiteFooter";
-import { getTemplatePrice, isPremiumTemplate } from "../preview/premium";
+import { getTemplatePrice, isPremiumTemplate, PAYMENTS_ENABLED } from "../preview/premium";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "20+ Marriage Biodata Templates — Traditional, Modern & Minimal",
@@ -20,20 +22,42 @@ export const metadata: Metadata = {
 };
 
 const TEMPLATES = [
-  { id: 36, name: "Royal Maroon", img: "/templates/t36.svg", tag: "New" },
-  { id: 37, name: "Golden Mandala", img: "/templates/t37.svg", tag: "New" },
-  { id: 1, name: "Classic Maroon", img: "/templates/t1.jpg", tag: "Most popular" },
-  { id: 2, name: "Royal Blue", img: "/templates/t2.jpg", tag: "Premium" },
-  { id: 3, name: "Elegant Gold", img: "/templates/t3.jpg", tag: "Premium look" },
-  { id: 4, name: "Traditional Frame", img: "/templates/t4.jpg", tag: "Hindu" },
-  { id: 5, name: "Minimal Ivory", img: "/templates/t5.jpg", tag: "Modern" },
-  { id: 6, name: "Royal Border", img: "/templates/t6.jpg", tag: "Premium" },
-  { id: 7, name: "Floral Grace", img: "/templates/t7.jpg", tag: "Elegant" },
-  { id: 10, name: "Heritage", img: "/templates/t10.jpg", tag: "Traditional" },
-  { id: 11, name: "Sophisticated", img: "/templates/t11.jpg", tag: "Modern" },
-  { id: 12, name: "Classic Red", img: "/templates/t12.jpg", tag: "Auspicious" },
-  { id: 13, name: "Temple Gold", img: "/templates/t13.jpg", tag: "Premium" },
-  { id: 14, name: "Pastel Blessing", img: "/templates/t14.jpg", tag: "Soft" },
+  { id: 1, name: "Classic Maroon", img: "/templates/design-1.webp", tag: "Most popular" },
+  { id: 2, name: "Royal Blue", img: "/templates/design-2.webp", tag: "Premium" },
+  { id: 4, name: "Traditional Frame", img: "/templates/design-4.webp", tag: "Hindu" },
+  { id: 5, name: "Minimal Ivory", img: "/templates/design-5.webp", tag: "Modern" },
+  { id: 6, name: "Royal Border", img: "/templates/design-6.webp", tag: "Premium" },
+  { id: 7, name: "Floral Grace", img: "/templates/design-7.webp", tag: "Elegant" },
+  { id: 8, name: "Design 8", img: "/templates/design-8.webp", tag: "Free" },
+  { id: 9, name: "Design 9", img: "/templates/design-9.webp", tag: "Free" },
+  { id: 10, name: "Heritage", img: "/templates/design-10.webp", tag: "Traditional" },
+  { id: 11, name: "Sophisticated", img: "/templates/design-11.webp", tag: "Modern" },
+  { id: 12, name: "Classic Red", img: "/templates/design-12.webp", tag: "Auspicious" },
+  { id: 13, name: "Temple Gold", img: "/templates/design-13.webp", tag: "Premium" },
+  { id: 14, name: "Pastel Blessing", img: "/templates/design-14.webp", tag: "Soft" },
+  { id: 15, name: "Design 15", img: "/templates/design-15.webp", tag: "Free" },
+  { id: 16, name: "Design 16", img: "/templates/design-16.webp", tag: "Free" },
+  { id: 17, name: "Design 17", img: "/templates/design-17.webp", tag: "Free" },
+  { id: 18, name: "Design 18", img: "/templates/design-18.webp", tag: "Free" },
+  { id: 19, name: "Design 19", img: "/templates/design-19.webp", tag: "Free" },
+  { id: 20, name: "Design 20", img: "/templates/design-20.webp", tag: "Free" },
+  { id: 21, name: "Design 21", img: "/templates/design-21.webp", tag: "Free" },
+  { id: 22, name: "Design 22", img: "/templates/design-22.webp", tag: "Free" },
+  { id: 23, name: "Design 23", img: "/templates/design-23.webp", tag: "Free" },
+  { id: 24, name: "Design 24", img: "/templates/design-24.webp", tag: "Free" },
+  { id: 25, name: "Design 25", img: "/templates/design-25.webp", tag: "Free" },
+  { id: 26, name: "Design 26", img: "/templates/design-26.webp", tag: "Free" },
+  { id: 27, name: "Design 27", img: "/templates/design-27.webp", tag: "Free" },
+  { id: 28, name: "Design 28", img: "/templates/design-28.webp", tag: "Free" },
+  { id: 29, name: "Design 29", img: "/templates/design-29.webp", tag: "Free" },
+  { id: 30, name: "Design 30", img: "/templates/design-30.webp", tag: "Free" },
+  { id: 31, name: "Design 31", img: "/templates/design-31.webp", tag: "Free" },
+  { id: 32, name: "Design 32", img: "/templates/design-32.webp", tag: "Free" },
+  { id: 33, name: "Design 33", img: "/templates/design-33.webp", tag: "Free" },
+  { id: 34, name: "Design 34", img: "/templates/design-34.webp", tag: "Free" },
+  { id: 35, name: "Design 35", img: "/templates/design-35.webp", tag: "Free" },
+  { id: 36, name: "Royal Maroon", img: "/templates/design-36.webp", tag: "New" },
+  { id: 37, name: "Golden Mandala", img: "/templates/design-37.webp", tag: "New" },
 ];
 
 export default function TemplatesPage() {
@@ -49,9 +73,16 @@ export default function TemplatesPage() {
           Preview every design before choosing. Free designs download at no cost; selected premium designs are ₹49 each, one-time. All are formatted for A4 printing and sharing.
         </p>
         <div className="mt-8 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
-          {TEMPLATES.map((t) => (
-            <TemplateCard key={t.id} t={{ ...t, tag: isPremiumTemplate(t.id) ? `₹${getTemplatePrice(t.id)} · Premium` : t.tag }} premium={isPremiumTemplate(t.id)} />
-          ))}
+          {TEMPLATES.map((t) => {
+            const paid = PAYMENTS_ENABLED && isPremiumTemplate(t.id);
+            return (
+              <TemplateCard
+                key={t.id}
+                t={{ ...t, tag: paid ? `₹${getTemplatePrice(t.id)} · Premium` : t.tag === "Premium" ? "Free" : t.tag }}
+                premium={paid}
+              />
+            );
+          })}
         </div>
         <div className="mt-10 rounded-2xl bg-slate-50 border border-slate-200 p-6 md:p-8 max-w-3xl">
           <h2 className="text-xl font-semibold tracking-tight">How to choose the right template</h2>
@@ -64,18 +95,7 @@ export default function TemplatesPage() {
         </div>
       </section>
       <FooterPage />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "CollectionPage",
-            name: "Marriage Biodata Templates",
-            description: "20+ free marriage biodata templates in Hindi, Marathi and English.",
-            url: "https://onlinefreebiodata.com/templates",
-          }),
-        }}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "CollectionPage", name: "Marriage Biodata Templates", description: "20+ free marriage biodata templates in Hindi, Marathi and English.", url: "https://onlinefreebiodata.com/templates" }) }} />
     </main>
   );
 }

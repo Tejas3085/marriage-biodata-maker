@@ -3,6 +3,8 @@ import Link from "next/link";
 import Header from "../components/SiteHeader";
 import FooterPage from "../components/SiteFooter";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Terms of Service — Pricing, Payments & Refunds",
   description: "Terms for Online Free Biodata Maker: free templates, ₹49 premium designs, watermark removal, Razorpay payments, refund policy and acceptable use.",

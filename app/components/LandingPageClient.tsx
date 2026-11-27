@@ -30,7 +30,7 @@ import { useLanguageContext } from "../hooks/useLanguage";
 
 export interface LandingData {
   slug: string;
-  lang: string;
+  lang: "en" | "hi" | "mr";
   h1: string;
   title: string;
   description: string;
@@ -50,28 +50,27 @@ const BiodataForm = dynamic(() => import("../Biodata-Form/page"), {
 });
 
 const TEMPLATES = [
-  { id: 1, name: "Classic Maroon", img: "/templates/t1.jpg" },
-  { id: 2, name: "Royal Blue", img: "/templates/t2.jpg" },
-  { id: 3, name: "Elegant Gold", img: "/templates/t3.jpg" },
-  { id: 4, name: "Traditional", img: "/templates/t4.jpg" },
-  { id: 5, name: "Minimal Ivory", img: "/templates/t5.jpg" },
-  { id: 6, name: "Royal Frame", img: "/templates/t6.jpg" },
-  { id: 7, name: "Floral Grace", img: "/templates/t7.jpg" },
-  { id: 10, name: "Heritage", img: "/templates/t10.jpg" },
-  { id: 11, name: "Sophisticated", img: "/templates/t11.jpg" },
-  { id: 12, name: "Classic Red", img: "/templates/t12.jpg" },
-  { id: 13, name: "Temple Gold", img: "/templates/t13.jpg" },
-  { id: 14, name: "Pastel Blessing", img: "/templates/t14.jpg" },
-  { id: 15, name: "Regal", img: "/templates/t15.jpg" },
-  { id: 16, name: "Serene", img: "/templates/t16.jpg" },
-  { id: 17, name: "Festive", img: "/templates/t17.jpg" },
-  { id: 18, name: "Grace", img: "/templates/t18.jpg" },
-  { id: 19, name: "Divine", img: "/templates/t19.jpg" },
-  { id: 20, name: "Classic Cream", img: "/templates/t20.jpg" },
-  { id: 21, name: "Modern Border", img: "/templates/t21.jpg" },
-  { id: 22, name: "Auspicious", img: "/templates/t22.jpg" },
-  { id: 36, name: "Royal Maroon", img: "/templates/t36.svg" },
-  { id: 37, name: "Golden Mandala", img: "/templates/t37.svg" },
+  { id: 1, name: "Classic Maroon", img: "/templates/design-1.webp" },
+  { id: 2, name: "Royal Blue", img: "/templates/design-2.webp" },
+  { id: 4, name: "Traditional", img: "/templates/design-4.webp" },
+  { id: 5, name: "Minimal Ivory", img: "/templates/design-5.webp" },
+  { id: 6, name: "Royal Frame", img: "/templates/design-6.webp" },
+  { id: 7, name: "Floral Grace", img: "/templates/design-7.webp" },
+  { id: 10, name: "Heritage", img: "/templates/design-10.webp" },
+  { id: 11, name: "Sophisticated", img: "/templates/design-11.webp" },
+  { id: 12, name: "Classic Red", img: "/templates/design-12.webp" },
+  { id: 13, name: "Temple Gold", img: "/templates/design-13.webp" },
+  { id: 14, name: "Pastel Blessing", img: "/templates/design-14.webp" },
+  { id: 15, name: "Regal", img: "/templates/design-15.webp" },
+  { id: 16, name: "Serene", img: "/templates/design-16.webp" },
+  { id: 17, name: "Festive", img: "/templates/design-17.webp" },
+  { id: 18, name: "Grace", img: "/templates/design-18.webp" },
+  { id: 19, name: "Divine", img: "/templates/design-19.webp" },
+  { id: 20, name: "Classic Cream", img: "/templates/design-20.webp" },
+  { id: 21, name: "Modern Border", img: "/templates/design-21.webp" },
+  { id: 22, name: "Auspicious", img: "/templates/design-22.webp" },
+  { id: 36, name: "Royal Maroon", img: "/templates/design-36.webp" },
+  { id: 37, name: "Golden Mandala", img: "/templates/design-37.webp" },
 ];
 
 const HOW_IT_WORKS_STEPS = [
@@ -94,15 +93,14 @@ const HOW_IT_WORKS_STEPS = [
 
 export default function LandingPageClient({ landing }: { landing: LandingData }) {
   const formRef = useRef<HTMLDivElement | null>(null);
-  const { setLanguage, setFolder } = useLanguageContext();
+  const { setLanguage } = useLanguageContext();
 
   // Auto-switch language on landing page visit
   useEffect(() => {
     if (landing.lang) {
       setLanguage(landing.lang);
-      setFolder("formLang");
     }
-  }, [landing.lang, setLanguage, setFolder]);
+  }, [landing.lang, setLanguage]);
 
   const scrollToForm = () => {
     formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -129,7 +127,7 @@ export default function LandingPageClient({ landing }: { landing: LandingData })
             {/* Left Content */}
             <div className="lg:col-span-7">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs font-semibold uppercase tracking-wider mb-4">
-                <Sparkles className="w-3.5 h-3.5" /> 100% Free • No Signup • HD Download
+                <Sparkles className="w-3.5 h-3.5" /> Free designs • No signup • HD download
               </span>
 
               <h1 className="text-3xl sm:text-4xl md:text-[42px] font-bold tracking-tight text-slate-900 leading-tight">
@@ -182,7 +180,7 @@ export default function LandingPageClient({ landing }: { landing: LandingData })
                 <div className="absolute -inset-2 bg-gradient-to-r from-emerald-600 to-amber-500 rounded-2xl blur-lg opacity-25 group-hover:opacity-40 transition" />
                 <div className="relative bg-white p-3 rounded-2xl shadow-xl border border-slate-200/80 max-w-[280px] sm:max-w-[320px]">
                   <Image
-                    src="/Images/m1.png"
+                    src="/templates/design-1.webp"
                     alt="Sample Marriage Biodata"
                     width={320}
                     height={460}
@@ -389,7 +387,7 @@ export default function LandingPageClient({ landing }: { landing: LandingData })
                   },
                   {
                     title: "9 Indian languages",
-                    desc: "English, Hindi, Marathi, Tamil, Telugu, Bengali, Gujarati, Kannada & Punjabi with native fonts.",
+                    desc: "English, Hindi and Marathi with native script support.",
                     icon: <Globe className="w-5 h-5" />,
                   },
                 ].map((item, idx) => (

@@ -2,20 +2,8 @@
 
 import { useEffect, useState, useRef } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { useLanguageContext } from "../hooks/useLanguage";
-import { ChevronDown, Check, Globe } from "lucide-react";
-
-const LANGUAGES = [
-    { code: "en", label: "English", name: "English" },
-    { code: "hi", label: "हिन्दी", name: "Hindi" },
-    { code: "mr", label: "मराठी", name: "Marathi" },
-    { code: "ta", label: "தமிழ்", name: "Tamil" },
-    { code: "te", label: "తెలుగు", name: "Telugu" },
-    { code: "bn", label: "বাংলা", name: "Bengali" },
-    { code: "gu", label: "ગુજરાતી", name: "Gujarati" },
-    { code: "kn", label: "ಕನ್ನಡ", name: "Kannada" },
-    { code: "pa", label: "ਪੰਜਾਬੀ", name: "Punjabi" },
-];
+import { LANGUAGES, useLanguageContext, type LanguageCode } from "../hooks/useLanguage";
+import { ChevronDown, Check, Globe, Menu, X } from "lucide-react";
 
 export default function SiteHeader() {
     const { language, setLanguage } = useLanguageContext();
@@ -23,12 +11,22 @@ export default function SiteHeader() {
     const pathname = usePathname();
     const isHome = pathname === "/";
     const [showLangMenu, setShowLangMenu] = useState(false);
+    const [showMobileMenu, setShowMobileMenu] = useState(false);
     const [mounted, setMounted] = useState(false);
     const [showToast, setShowToast] = useState(false);
     const [lastSelectedLang, setLastSelectedLang] = useState("");
     const menuRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => setMounted(true), []);
+
+    useEffect(() => {
+        if (!showMobileMenu) return;
+        const closeOnEscape = (event: KeyboardEvent) => {
+            if (event.key === "Escape") setShowMobileMenu(false);
+        };
+        document.addEventListener("keydown", closeOnEscape);
+        return () => document.removeEventListener("keydown", closeOnEscape);
+    }, [showMobileMenu]);
 
     useEffect(() => {
         function handleClickOutside(event: MouseEvent) {
@@ -44,7 +42,7 @@ export default function SiteHeader() {
         };
     }, [showLangMenu]);
 
-    const handleLanguageChange = (code: string) => {
+    const handleLanguageChange = (code: LanguageCode) => {
         if (code === language) {
             setShowLangMenu(false);
             return;
@@ -68,6 +66,7 @@ export default function SiteHeader() {
     };
 
     const scrollTo = (id: string) => {
+        setShowMobileMenu(false);
         // Section ids live on the homepage — from any other page, go home first.
         if (isHome) {
             const el = document.getElementById(id);
@@ -78,6 +77,7 @@ export default function SiteHeader() {
     };
 
     const goHome = () => {
+        setShowMobileMenu(false);
         if (isHome) {
             window.scrollTo({ top: 0, behavior: "smooth" });
         } else {
@@ -97,8 +97,8 @@ export default function SiteHeader() {
                         <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-emerald-700 text-white shadow-sm group-hover:bg-emerald-800 transition-colors">
                             <span className="font-display text-xl leading-none pt-[2px]">श्री</span>
                         </div>
-                        <div className="flex flex-col leading-none">
-                            <span className="text-[17px] font-semibold tracking-tight text-slate-900">
+                        <div className="hidden sm:flex flex-col leading-none">
+                            <span className="text-[15px] lg:text-[17px] font-semibold tracking-tight text-slate-900">
                                 Biodata Maker
                             </span>
                             <span className="text-xs font-medium tracking-[0.14em] uppercase text-slate-500 mt-1">
@@ -120,7 +120,8 @@ export default function SiteHeader() {
                         <div className="relative" ref={menuRef}>
                             <button
                                 onClick={() => setShowLangMenu(!showLangMenu)}
-                                className="h-12 px-3.5 rounded-full text-[13.5px] font-medium bg-white border border-slate-200 hover:border-slate-300 hover:bg-slate-50 transition flex items-center gap-2 text-slate-700"
+                                className="h-12 px-2.5 sm:px-3.5 rounded-full text-[13.5px] font-medium bg-white border border-slate-200 hover:border-slate-300 hover:bg-slate-50 transition flex items-center gap-2 text-slate-700"
+                                aria-label="Choose biodata language"
                                 aria-haspopup="listbox"
                                 aria-expanded={showLangMenu}
                             >
@@ -134,7 +135,8 @@ export default function SiteHeader() {
                             </button>
 
                             {showLangMenu && (
-                                <div className="absolute right-0 mt-2 w-[280px] bg-white rounded-xl shadow-lg border border-slate-200 p-1.5 z-50 grid grid-cols-2 gap-0.5" role="listbox" aria-label="Choose language">
+                                <div className="absolute right-0 mt-2 w-[280px] bg-white rounded-xl shadow-lg border border-slate-200 p-1.5 z-50 grid grid-cols-2 gap-0.5" role="listbox" aria-label="Choose biodata language">
+                                    <p className="col-span-2 px-3 pt-2 pb-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-400">Biodata language</p>
                                     {LANGUAGES.map((l) => {
                                         const active = language === l.code;
                                         return (
@@ -162,13 +164,50 @@ export default function SiteHeader() {
 
                         <button
                             onClick={() => scrollTo("create")}
-                            className="hidden sm:inline-flex h-12 items-center px-5 rounded-full bg-emerald-700 text-white text-[13.5px] font-semibold hover:bg-emerald-800 transition-colors shadow-sm"
+                            className="inline-flex h-10 sm:h-12 items-center px-3 sm:px-5 rounded-full bg-emerald-700 text-white text-[12px] sm:text-[13.5px] font-semibold hover:bg-emerald-800 transition-colors shadow-sm"
                         >
-                            Create Free
+                            <span className="sm:hidden">Create</span>
+                            <span className="hidden sm:inline">Create Free</span>
+                        </button>
+
+                        <button
+                            type="button"
+                            onClick={() => {
+                                setShowLangMenu(false);
+                                setShowMobileMenu((open) => !open);
+                            }}
+                            className="inline-flex md:hidden h-10 w-10 items-center justify-center rounded-full border border-slate-200 text-slate-700 hover:bg-slate-50 transition"
+                            aria-label={showMobileMenu ? "Close navigation menu" : "Open navigation menu"}
+                            aria-expanded={showMobileMenu}
+                            aria-controls="mobile-navigation"
+                        >
+                            {showMobileMenu ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
                         </button>
                     </div>
                 </div>
             </div>
+
+            {showMobileMenu && (
+                <nav id="mobile-navigation" aria-label="Mobile navigation" className="md:hidden border-t border-slate-200 bg-white px-4 py-3 shadow-lg">
+                    <div className="mx-auto max-w-7xl grid gap-1">
+                        {[
+                            ["Templates", "templates"],
+                            ["How it works", "how-it-works"],
+                            ["Why us", "why-us"],
+                            ["Create your biodata", "create"],
+                        ].map(([label, section]) => (
+                            <button
+                                key={section}
+                                type="button"
+                                onClick={() => scrollTo(section)}
+                                className="w-full rounded-lg px-3 py-3 text-left text-sm font-medium text-slate-700 hover:bg-slate-50"
+                            >
+                                {label}
+                            </button>
+                        ))}
+                    </div>
+                </nav>
+            )}
 
             {showToast && (
                 <div className="fixed top-20 left-1/2 -translate-x-1/2 z-[9999] px-4 w-full flex justify-center pointer-events-none">

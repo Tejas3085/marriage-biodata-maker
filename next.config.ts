@@ -14,6 +14,28 @@ const nextConfig: NextConfig = {
   // Compression
   compress: true,
 
+  // Consolidate www onto the apex host used by metadata, canonical URLs, and the sitemap.
+  async redirects() {
+    return [
+      {
+        source: "/gujarati-biodata-maker",
+        destination: "https://onlinefreebiodata.com/",
+        permanent: true,
+      },
+      {
+        source: "/bengali-biodata-maker",
+        destination: "https://onlinefreebiodata.com/",
+        permanent: true,
+      },
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.onlinefreebiodata.com" }],
+        destination: "https://onlinefreebiodata.com/:path*",
+        permanent: true,
+      },
+    ];
+  },
+
   // Security headers
   async headers() {
     const immutable = [
