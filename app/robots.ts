@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 
-const SITE_URL = 'https://onlinefreebiodata.com';
+const SITE_URL = 'https://www.onlinefreebiodata.com';
 
 export default function robots(): MetadataRoute.Robots {
   return {

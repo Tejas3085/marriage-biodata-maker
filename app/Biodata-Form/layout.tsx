@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Create Marriage Biodata Online — Free Form",
     description: "Guided biodata form with photo upload, custom fields & god images. Hindi, Marathi & English.",
-    url: "https://onlinefreebiodata.com/Biodata-Form",
+    url: "https://www.onlinefreebiodata.com/Biodata-Form",
     type: "website",
   },
 };

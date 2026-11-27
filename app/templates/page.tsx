@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Marriage Biodata Templates — 20+ Free Designs",
     description: "Traditional, modern & minimal biodata designs. A4 print-ready, free download.",
-    url: "https://onlinefreebiodata.com/templates",
+    url: "https://www.onlinefreebiodata.com/templates",
     type: "website",
   },
 };
@@ -95,7 +95,7 @@ export default function TemplatesPage() {
         </div>
       </section>
       <FooterPage />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "CollectionPage", name: "Marriage Biodata Templates", description: "20+ free marriage biodata templates in Hindi, Marathi and English.", url: "https://onlinefreebiodata.com/templates" }) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "CollectionPage", name: "Marriage Biodata Templates", description: "20+ free marriage biodata templates in Hindi, Marathi and English.", url: "https://www.onlinefreebiodata.com/templates" }) }} />
     </main>
   );
 }

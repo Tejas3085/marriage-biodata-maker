@@ -6,7 +6,7 @@ import { Analytics } from "@vercel/analytics/next";
 
 // Font definitions removed – no Google Font imports (see comment above).
 
-const SITE_URL = "https://onlinefreebiodata.com";
+const SITE_URL = "https://www.onlinefreebiodata.com";
 const SITE_NAME = "Online Free Biodata Maker";
 const OG_IMAGE = `${SITE_URL}/templates/design-1.webp`;
 

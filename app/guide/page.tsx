@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Marriage Biodata Guide — Format, Samples & Tips",
     description: "Everything to include in your biodata + free maker with 20+ templates.",
-    url: "https://onlinefreebiodata.com/guide",
+    url: "https://www.onlinefreebiodata.com/guide",
     type: "article",
   },
 };

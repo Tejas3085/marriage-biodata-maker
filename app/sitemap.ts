@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { POSTS } from './blog/posts';
 
-const SITE_URL = 'https://onlinefreebiodata.com';
+const SITE_URL = 'https://www.onlinefreebiodata.com';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();

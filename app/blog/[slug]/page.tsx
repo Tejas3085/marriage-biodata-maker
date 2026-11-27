@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
     openGraph: {
       title: post.title,
       description: post.excerpt,
-      url: `https://onlinefreebiodata.com/blog/${post.slug}`,
+      url: `https://www.onlinefreebiodata.com/blog/${post.slug}`,
       type: "article",
       publishedTime: post.date,
     },

@@ -14,23 +14,18 @@ const nextConfig: NextConfig = {
   // Compression
   compress: true,
 
-  // Consolidate www onto the apex host used by metadata, canonical URLs, and the sitemap.
+  // Keep deprecated paths on the production hostname. Vercel currently redirects
+  // the apex domain to www, so requests on www must not redirect back to the apex.
   async redirects() {
     return [
       {
         source: "/gujarati-biodata-maker",
-        destination: "https://onlinefreebiodata.com/",
+        destination: "https://www.onlinefreebiodata.com/",
         permanent: true,
       },
       {
         source: "/bengali-biodata-maker",
-        destination: "https://onlinefreebiodata.com/",
-        permanent: true,
-      },
-      {
-        source: "/:path*",
-        has: [{ type: "host", value: "www.onlinefreebiodata.com" }],
-        destination: "https://onlinefreebiodata.com/:path*",
+        destination: "https://www.onlinefreebiodata.com/",
         permanent: true,
       },
     ];

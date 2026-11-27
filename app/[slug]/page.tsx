@@ -67,10 +67,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!l) return { title: "Not found", robots: { index: false, follow: false } };
   const languageAlternates = l.lang === "mr" || l.lang === "hi"
     ? {
-        "en-IN": "https://onlinefreebiodata.com/",
-        "hi-IN": "https://onlinefreebiodata.com/hindi-biodata-maker",
-        "mr-IN": "https://onlinefreebiodata.com/marathi-biodata-maker",
-        "x-default": "https://onlinefreebiodata.com/",
+        "en-IN": "https://www.onlinefreebiodata.com/",
+        "hi-IN": "https://www.onlinefreebiodata.com/hindi-biodata-maker",
+        "mr-IN": "https://www.onlinefreebiodata.com/marathi-biodata-maker",
+        "x-default": "https://www.onlinefreebiodata.com/",
       }
     : undefined;
 
@@ -81,7 +81,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       canonical: `/${l.slug}`,
       ...(languageAlternates ? { languages: languageAlternates } : {}),
     },
-    openGraph: { title: l.title, description: l.description, url: `https://onlinefreebiodata.com/${l.slug}`, type: "website" },
+    openGraph: { title: l.title, description: l.description, url: `https://www.onlinefreebiodata.com/${l.slug}`, type: "website" },
   };
 }
 

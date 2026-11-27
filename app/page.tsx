@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import HomePage from "./components/HomePage";
 
-const SITE_URL = "https://onlinefreebiodata.com";
+const SITE_URL = "https://www.onlinefreebiodata.com";
 
 export const metadata: Metadata = {
   title: "Free Marriage Biodata Maker | PDF & PNG, No Signup",

@@ -441,7 +441,7 @@ export default function BiodataForm() {
             name: "Create Marriage Biodata",
             description:
               "Create a beautiful marriage biodata in English, Hindi, or Marathi by filling a simple form and choosing a template.",
-            url: "https://onlinefreebiodata.com/Biodata-Form",
+            url: "https://www.onlinefreebiodata.com/Biodata-Form",
           }),
         }}
       />
