@@ -696,9 +696,10 @@ export default function BiodataForm() {
                               aria-label={`Select ${field.label || "option"}`}
                               value={field.value || ""}
                               onChange={(e) => updateField(sIndex, fIndex, "value", e.target.value)}
-                              className="border border-slate-200 px-3 py-2.5 sm:px-3.5 sm:py-3 mb-2 lg:mb-0 rounded-xl text-[13.5px] bg-white text-slate-800 shadow-sm focus:outline-none focus:ring-2 focus:ring-emerald-700/15 focus:border-emerald-700 transition-all w-full"
+                              style={{ fontFamily: "inherit" }}
+                              className={`border border-slate-200 px-2.5 py-2 sm:px-3 sm:py-2.5 mb-2 lg:mb-0 rounded-lg text-[13px] sm:text-[13.5px] bg-white focus:outline-none focus:ring-2 focus:ring-emerald-900/10 focus:border-emerald-900 transition-all w-full ${field.value ? "text-slate-900" : "text-slate-400"}`}
                             >
-                              <option value="">{field.placeholder || "Select"}</option>
+                              <option value="" className="text-slate-400">{field.placeholder || "Select"}</option>
                               {field.options?.map((op: string, idx: number) => (
                                 <option key={idx} value={op}>
                                   {op}
