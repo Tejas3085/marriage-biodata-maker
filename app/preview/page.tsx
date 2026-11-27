@@ -51,6 +51,18 @@ interface Template {
   godPhotoSize?: number;
 }
 
+function createWhiteBackgroundExport(source: HTMLCanvasElement): HTMLCanvasElement {
+  const output = document.createElement("canvas");
+  output.width = source.width;
+  output.height = source.height;
+  const context = output.getContext("2d");
+  if (!context) return source;
+  context.fillStyle = "#fff";
+  context.fillRect(0, 0, output.width, output.height);
+  context.drawImage(source, 0, 0);
+  return output;
+}
+
 function DownloadMenu({
   onPng,
   onPdf,
@@ -216,7 +228,7 @@ export default function PreviewPage() {
     setIsDownloading(true);
     try {
       const link = document.createElement("a");
-      link.href = canvas.toDataURL("image/png");
+      link.href = createWhiteBackgroundExport(canvas).toDataURL("image/png");
       link.download = getFileName();
       link.click();
       showToast("PNG downloaded — check your downloads");
@@ -251,7 +263,7 @@ export default function PreviewPage() {
       const y = (pageH - h) / 2;
       pdf.setFillColor(255, 255, 255);
       pdf.rect(0, 0, pageW, pageH, "F");
-      pdf.addImage(canvas.toDataURL("image/jpeg", 0.95), "JPEG", x, y, w, h);
+      pdf.addImage(createWhiteBackgroundExport(canvas).toDataURL("image/jpeg", 0.95), "JPEG", x, y, w, h);
       pdf.save(getFileName().replace(/\.png$/i, ".pdf"));
       showToast("PDF downloaded — A4 print-ready");
     } catch {
@@ -267,7 +279,8 @@ export default function PreviewPage() {
     if (guardPremium("share")) return;
     setIsSharing(true);
     try {
-      const blob: Blob | null = await new Promise((res) => canvas.toBlob(res, "image/png"));
+      const exportCanvas = createWhiteBackgroundExport(canvas);
+      const blob: Blob | null = await new Promise((res) => exportCanvas.toBlob(res, "image/png"));
       const fileName = getFileName();
       if (blob) {
         const file = new File([blob], fileName, { type: "image/png" });
@@ -569,8 +582,7 @@ export default function PreviewPage() {
     // before drawing the user's content so those sample values cannot show through.
     const insetX = width * 0.05;
     const insetY = height * 0.045;
-    ctx.fillStyle = pageColor;
-    ctx.fillRect(insetX, insetY, width - insetX * 2, height - insetY * 2);
+    ctx.clearRect(insetX, insetY, width - insetX * 2, height - insetY * 2);
   };
 
   // Draw or measure content (everything except the frame). When dryRun === true we only measure and do not paint.
@@ -1137,7 +1149,7 @@ export default function PreviewPage() {
 
                 <canvas
                   ref={canvasRef}
-                  className="bg-white shadow-[0_16px_50px_-20px_rgba(15,23,42,0.35)] rounded-[4px] w-auto h-auto max-w-full max-h-[50vh] mx-auto md:max-w-[560px] md:max-h-[56vh]"
+                  className="shadow-[0_16px_50px_-20px_rgba(15,23,42,0.35)] rounded-[4px] w-auto h-auto max-w-full max-h-[50vh] mx-auto md:max-w-[560px] md:max-h-[56vh]"
                   style={{
                     aspectRatio: "600 / 950",
                     opacity: isTemplateLoading ? 0.4 : 1,

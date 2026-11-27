@@ -135,8 +135,8 @@ export default function SiteHeader() {
                             </button>
 
                             {showLangMenu && (
-                                <div className="absolute right-0 mt-2 w-[280px] bg-white rounded-xl shadow-lg border border-slate-200 p-1.5 z-50 grid grid-cols-2 gap-0.5" role="listbox" aria-label="Choose biodata language">
-                                    <p className="col-span-2 px-3 pt-2 pb-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-400">Biodata language</p>
+                                <div className="fixed inset-x-3 top-[76px] z-50 grid grid-cols-1 gap-1 rounded-2xl border border-slate-200 bg-white p-2 shadow-xl shadow-slate-900/10 sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-2 sm:w-[280px] sm:grid-cols-2 sm:gap-0.5 sm:rounded-xl sm:p-1.5 sm:shadow-lg" role="listbox" aria-label="Choose biodata language">
+                                    <p className="px-3 pt-2 pb-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-400 sm:col-span-2">Biodata language</p>
                                     {LANGUAGES.map((l) => {
                                         const active = language === l.code;
                                         return (
@@ -145,7 +145,7 @@ export default function SiteHeader() {
                                                 onClick={() => handleLanguageChange(l.code)}
                                                 role="option"
                                                 aria-selected={active}
-                                                className={`text-left px-3 py-2 rounded-lg transition ${active
+                                                className={`min-h-12 text-left px-3 py-2.5 rounded-xl transition sm:min-h-0 sm:rounded-lg sm:py-2 ${active
                                                         ? "bg-emerald-50 text-emerald-800"
                                                         : "hover:bg-slate-50 text-slate-700"
                                                     }`}
