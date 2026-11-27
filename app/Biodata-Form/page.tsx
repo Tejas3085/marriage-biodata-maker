@@ -34,7 +34,6 @@ export default function BiodataForm() {
 
   // state
   const [formData, setFormData] = useState<any | null>(null);
-  const [draftSaveState, setDraftSaveState] = useState<"saving" | "saved" | "error">("saved");
   const [godPhoto, setGodPhoto] = useState<string>("/gods/1.jpg");
   const [godTitle, setGodTitle] = useState<string>("|| श्री गणेशाय नमः ||");
   const [photoPreview, setPhotoPreview] = useState<string | null>(null);
@@ -377,16 +376,14 @@ export default function BiodataForm() {
 
     try {
       localStorage.setItem(language, JSON.stringify(groupedData));
-      setDraftSaveState("saved");
-    } catch (err) {
-      setDraftSaveState("error");
+    } catch {
+      // Local draft storage is optional.
     }
   }, [formData, photoPreview, godPhoto, godTitle, language]);
 
   // Debounced save on changes to relevant data and after hydration
   useEffect(() => {
     if (!isInitialized.current || hydratedLanguage.current !== language) return;
-    setDraftSaveState("saving");
     const handler = setTimeout(() => saveGroupedDataToLocalStorage(), 700);
     return () => clearTimeout(handler);
   }, [formData, photoPreview, godPhoto, godTitle, saveGroupedDataToLocalStorage]);
@@ -458,17 +455,6 @@ export default function BiodataForm() {
               <p className="text-slate-600 text-[14px] sm:text-[15px] max-w-xl mx-auto leading-relaxed mt-2">
                 Fill in your details below. You can rename sections, reorder fields, and add your own.
               </p>
-              <div className="mt-3 flex flex-col items-center gap-1 text-xs text-slate-500" aria-live="polite">
-                <span className={`inline-flex items-center gap-1.5 font-medium ${draftSaveState === "error" ? "text-rose-700" : "text-emerald-800"}`}>
-                  <span className={`h-2 w-2 rounded-full ${draftSaveState === "error" ? "bg-rose-500" : draftSaveState === "saving" ? "bg-amber-500 animate-pulse" : "bg-emerald-600"}`} />
-                  {draftSaveState === "saving"
-                    ? language === "mr" ? "माहिती जतन होत आहे…" : language === "hi" ? "जानकारी सेव हो रही है…" : "Saving your draft…"
-                    : draftSaveState === "error"
-                      ? language === "mr" ? "माहिती जतन झाली नाही. ब्राउझर स्टोरेज तपासा." : language === "hi" ? "जानकारी सेव नहीं हुई। ब्राउज़र स्टोरेज जाँचें।" : "Draft not saved. Check your browser storage."
-                      : language === "mr" ? "तुमची माहिती या डिव्हाइसवर जतन केली आहे" : language === "hi" ? "आपकी जानकारी इस डिवाइस पर सेव है" : "Draft saved on this device"}
-                </span>
-                <span>{language === "mr" ? "ड्राफ्ट या डिव्हाइसवर पुन्हा उघडेल; रीसेट केल्यास तो हटेल." : language === "hi" ? "ड्राफ्ट इस डिवाइस पर फिर खुलेगा; रीसेट करने पर हट जाएगा।" : "Your draft reopens on this device; Reset Form clears it."}</span>
-              </div>
               <div className="mt-5 flex justify-center">
                 <div className="h-[3px] w-16 bg-emerald-900 rounded-full" />
               </div>
