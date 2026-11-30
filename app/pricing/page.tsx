@@ -6,7 +6,7 @@ import FooterPage from "../components/SiteFooter";
 
 export const metadata: Metadata = {
   title: "Pricing — Free Templates + ₹49 Premium Designs",
-  description: "27+ free templates, languages and HD downloads. Premium designs cost ₹49; remove the watermark from free designs for a one-time ₹30.",
+  description: "27+ free templates, languages and HD downloads. Premium designs cost ₹49; remove the watermark from free designs for a one-time ₹29.",
   alternates: { canonical: "/pricing" },
 };
 
@@ -17,7 +17,7 @@ export default function PricingPage() {
       <section className="mx-auto max-w-3xl px-4 sm:px-6 py-12 md:py-20 text-center">
         <p className="text-[11.5px] font-semibold uppercase tracking-[0.18em] text-emerald-800">Pricing</p>
         <h1 className="mt-2 text-3xl md:text-[44px] font-semibold tracking-tight">Free for essentials, ₹49 for premium.</h1>
-        <p className="mt-4 text-slate-600 text-[16px]">27+ templates, Hindi/Marathi/English support and HD downloads are free. Premium designs cost ₹49; remove the watermark from all free designs for a one-time ₹30.</p>
+        <p className="mt-4 text-slate-600 text-[16px]">27+ templates, Hindi/Marathi/English support and HD downloads are free. Premium designs cost ₹49; remove the watermark from all free designs for a one-time ₹29.</p>
         <div className="mt-8 rounded-3xl border border-slate-200 p-8 text-left grid sm:grid-cols-2 gap-6">
           <div>
             <h2 className="font-semibold">Free forever</h2>
@@ -27,7 +27,7 @@ export default function PricingPage() {
           </div>
           <div className="rounded-2xl bg-emerald-950 text-white p-6 flex flex-col justify-center">
             <p className="font-display text-4xl">₹0</p>
-            <p className="text-white/60 text-[13.5px] mt-1">No signup • Remove watermark for ₹30</p>
+            <p className="text-white/60 text-[13.5px] mt-1">No signup • Remove watermark for ₹29</p>
             <Link href="/#create" className="mt-4 inline-flex h-11 items-center justify-center gap-2 rounded-full bg-white text-slate-900 font-semibold text-[14px]">Start creating <ArrowRight className="w-4 h-4" /></Link>
           </div>
         </div>

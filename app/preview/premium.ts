@@ -3,7 +3,7 @@
 // so users can't tamper with the amount in devtools.
 
 export const PREMIUM_PRICE_INR = 49;
-export const WATERMARK_REMOVAL_PRICE_INR = 30;
+export const WATERMARK_REMOVAL_PRICE_INR = 29;
 export const WATERMARK_REMOVAL_PRODUCT = "watermark_removal";
 
 // Master switch for premium payments. Set NEXT_PUBLIC_PAYMENTS_ENABLED=true
