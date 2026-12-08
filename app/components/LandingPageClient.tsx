@@ -50,27 +50,27 @@ const BiodataForm = dynamic(() => import("../Biodata-Form/page"), {
 });
 
 const TEMPLATES = [
-  { id: 1, name: "Classic Maroon", img: "/templates/design-1.webp?v=2" },
-  { id: 2, name: "Royal Blue", img: "/templates/design-2.webp?v=2" },
-  { id: 4, name: "Traditional", img: "/templates/design-4.webp?v=2" },
-  { id: 5, name: "Minimal Ivory", img: "/templates/design-5.webp?v=2" },
-  { id: 6, name: "Royal Frame", img: "/templates/design-6.webp?v=2" },
-  { id: 7, name: "Floral Grace", img: "/templates/design-7.webp?v=2" },
-  { id: 10, name: "Heritage", img: "/templates/design-10.webp?v=2" },
-  { id: 11, name: "Sophisticated", img: "/templates/design-11.webp?v=2" },
-  { id: 12, name: "Classic Red", img: "/templates/design-12.webp?v=2" },
-  { id: 13, name: "Temple Gold", img: "/templates/design-13.webp?v=2" },
-  { id: 14, name: "Pastel Blessing", img: "/templates/design-14.webp?v=2" },
-  { id: 15, name: "Regal", img: "/templates/design-15.webp?v=2" },
-  { id: 16, name: "Serene", img: "/templates/design-16.webp?v=2" },
-  { id: 17, name: "Festive", img: "/templates/design-17.webp?v=2" },
-  { id: 18, name: "Grace", img: "/templates/design-18.webp?v=2" },
-  { id: 19, name: "Divine", img: "/templates/design-19.webp?v=2" },
-  { id: 20, name: "Classic Cream", img: "/templates/design-20.webp?v=2" },
-  { id: 21, name: "Modern Border", img: "/templates/design-21.webp?v=2" },
-  { id: 22, name: "Auspicious", img: "/templates/design-22.webp?v=2" },
-  { id: 36, name: "Royal Maroon", img: "/templates/design-36.webp?v=2" },
-  { id: 37, name: "Golden Mandala", img: "/templates/design-37.webp?v=2" },
+  { id: 1, name: "Classic Maroon", img: "/templates/design-1.webp?v=3" },
+  { id: 2, name: "Royal Blue", img: "/templates/design-2.webp?v=3" },
+  { id: 4, name: "Traditional", img: "/templates/design-4.webp?v=3" },
+  { id: 5, name: "Minimal Ivory", img: "/templates/design-5.webp?v=3" },
+  { id: 6, name: "Royal Frame", img: "/templates/design-6.webp?v=3" },
+  { id: 7, name: "Floral Grace", img: "/templates/design-7.webp?v=3" },
+  { id: 10, name: "Heritage", img: "/templates/design-10.webp?v=3" },
+  { id: 11, name: "Sophisticated", img: "/templates/design-11.webp?v=3" },
+  { id: 12, name: "Classic Red", img: "/templates/design-12.webp?v=3" },
+  { id: 13, name: "Temple Gold", img: "/templates/design-13.webp?v=3" },
+  { id: 14, name: "Pastel Blessing", img: "/templates/design-14.webp?v=3" },
+  { id: 15, name: "Regal", img: "/templates/design-15.webp?v=3" },
+  { id: 16, name: "Serene", img: "/templates/design-16.webp?v=3" },
+  { id: 17, name: "Festive", img: "/templates/design-17.webp?v=3" },
+  { id: 18, name: "Grace", img: "/templates/design-18.webp?v=3" },
+  { id: 19, name: "Divine", img: "/templates/design-19.webp?v=3" },
+  { id: 20, name: "Classic Cream", img: "/templates/design-20.webp?v=3" },
+  { id: 21, name: "Modern Border", img: "/templates/design-21.webp?v=3" },
+  { id: 22, name: "Auspicious", img: "/templates/design-22.webp?v=3" },
+  { id: 36, name: "Royal Maroon", img: "/templates/design-36.webp?v=3" },
+  { id: 37, name: "Golden Mandala", img: "/templates/design-37.webp?v=3" },
 ];
 
 const HOW_IT_WORKS_STEPS = [
@@ -180,7 +180,7 @@ export default function LandingPageClient({ landing }: { landing: LandingData })
                 <div className="absolute -inset-2 bg-gradient-to-r from-emerald-600 to-amber-500 rounded-2xl blur-lg opacity-25 group-hover:opacity-40 transition" />
                 <div className="relative bg-white p-3 rounded-2xl shadow-xl border border-slate-200/80 max-w-[280px] sm:max-w-[320px]">
                   <Image
-                    src="/templates/design-1.webp?v=2"
+                    src="/templates/design-1.webp?v=3"
                     alt="Sample Marriage Biodata"
                     width={320}
                     height={460}

@@ -30,7 +30,7 @@ const designs = Array.from({ length: 36 }, (_, index) => {
     id,
     name: designNames[id] ?? `Design ${id}`,
     category: designCategories[id] ?? "More designs",
-    img: `/templates/design-${id}.webp?v=2`,
+    img: `/templates/design-${id}.webp?v=3`,
   };
 });
 const steps = [
@@ -86,9 +86,9 @@ export default function HomePage() {
             <div className="home-preview-area">
               <div className="home-preview-orbit" aria-hidden="true" />
               <div className="home-preview-label"><Flower2 size={16} strokeWidth={1.7} /> Explore three sample designs</div>
-              <div className="home-paper home-paper-demo home-paper-demo-left"><Image src="/templates/design-2.webp" alt="Royal blue marriage biodata template demo" width={1200} height={1900} sizes="(max-width: 767px) 38vw, 220px" /></div>
-              <div className="home-paper home-paper-demo home-paper-demo-right"><Image src="/templates/design-4.webp" alt="Traditional frame marriage biodata template demo" width={1200} height={1900} sizes="(max-width: 767px) 38vw, 220px" /></div>
-              <div className="home-paper"><Image src="/templates/design-1.webp" alt="Example of a completed Marathi marriage biodata with a traditional decorative border" width={1200} height={1900} priority sizes="(max-width: 640px) 72vw, 345px" /></div>
+              <div className="home-paper home-paper-demo home-paper-demo-left"><Image src="/templates/design-2.webp?v=3" alt="Royal blue marriage biodata template demo" width={1200} height={1900} sizes="(max-width: 767px) 38vw, 220px" /></div>
+              <div className="home-paper home-paper-demo home-paper-demo-right"><Image src="/templates/design-4.webp?v=3" alt="Traditional frame marriage biodata template demo" width={1200} height={1900} sizes="(max-width: 767px) 38vw, 220px" /></div>
+              <div className="home-paper"><Image src="/templates/design-1.webp?v=3" alt="Example of a completed Marathi marriage biodata with a traditional decorative border" width={1200} height={1900} priority sizes="(max-width: 640px) 72vw, 345px" /></div>
               <div className="home-preview-note"><span className="home-note-icon"><Check size={15} /></span><div><strong>Ready to share</strong><p>A4 PDF · High-resolution PNG</p></div></div>
               <p className="home-sample-caption">Traditional · Royal blue · Classic maroon</p>
             </div>

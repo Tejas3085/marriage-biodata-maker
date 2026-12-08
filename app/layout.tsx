@@ -8,7 +8,7 @@ import { Analytics } from "@vercel/analytics/next";
 
 const SITE_URL = "https://www.onlinefreebiodata.com";
 const SITE_NAME = "Online Free Biodata Maker";
-const OG_IMAGE = `${SITE_URL}/templates/design-1.webp`;
+const OG_IMAGE = `${SITE_URL}/templates/design-1.webp?v=3`;
 
 // Comprehensive metadata for SEO
 export const metadata: Metadata = {

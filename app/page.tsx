@@ -22,13 +22,13 @@ export const metadata: Metadata = {
       "Make a marriage biodata with traditional and modern templates. Choose English, Hindi or Marathi, then download a print-ready PDF or PNG with no signup.",
     url: SITE_URL,
     type: "website",
-    images: [{ url: `${SITE_URL}/templates/design-1.webp`, width: 1200, height: 1900, alt: "Online Free Marriage Biodata Maker" }],
+    images: [{ url: `${SITE_URL}/templates/design-1.webp?v=3`, width: 1200, height: 1900, alt: "Online Free Marriage Biodata Maker" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Free Marriage Biodata Maker | PDF & PNG, No Signup",
     description: "Free marriage biodata templates in English, Hindi and Marathi. Create online and download a print-ready PDF or PNG with no signup.",
-    images: [`${SITE_URL}/templates/design-1.webp`],
+    images: [`${SITE_URL}/templates/design-1.webp?v=3`],
   },
 };
 

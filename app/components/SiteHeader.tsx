@@ -94,7 +94,7 @@ export default function SiteHeader() {
 
                     {/* LEFT — Brand */}
                     <button onClick={goHome} className="flex items-center gap-3 text-left group" aria-label="Go to homepage">
-                        <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-emerald-700 text-white shadow-sm group-hover:bg-emerald-800 transition-colors">
+                        <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-[#3f5568] text-white shadow-sm group-hover:bg-[#304456] transition-colors">
                             <span className="font-display text-xl leading-none pt-[2px]">श्री</span>
                         </div>
                         <div className="hidden sm:flex flex-col leading-none">
@@ -146,7 +146,7 @@ export default function SiteHeader() {
                                                 role="option"
                                                 aria-selected={active}
                                                 className={`min-h-12 text-left px-3 py-2.5 rounded-xl transition sm:min-h-0 sm:rounded-lg sm:py-2 ${active
-                                                        ? "bg-emerald-50 text-emerald-800"
+                                                        ? "bg-[#edf1f3] text-[#304456]"
                                                         : "hover:bg-slate-50 text-slate-700"
                                                     }`}
                                             >

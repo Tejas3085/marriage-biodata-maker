@@ -3,7 +3,14 @@ const path = require("path");
 const fs = require("fs");
 
 const dir = path.join(__dirname, "..", "public", "templates");
-const IDS = [7, 9, 10, 19, 24, 25, 26, 27, 32];
+// Preview images with matching blank frames have already been cleaned. Keep
+// them out of this one-shot script so running it again does not composite twice.
+const FIXED_IDS = new Set([
+  1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18,
+  19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35,
+]);
+const IDS = Array.from({ length: 35 }, (_, index) => index + 1)
+  .filter((id) => !FIXED_IDS.has(id));
 
 async function fixDesign(id) {
   const framePath = path.join(dir, `t${id}.webp`);

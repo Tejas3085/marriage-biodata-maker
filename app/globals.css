@@ -346,8 +346,21 @@ footer.site-footer .brand p {
   color: #fff !important;
 }
 
+label[class*="bg-emerald-700"],
+label[class*="bg-emerald-800"] {
+  background-color: #3f5568 !important;
+  border-color: #3f5568 !important;
+  color: #fff !important;
+}
+
 :is(button, a):not(:disabled)[class*="hover:bg-emerald-800"]:hover,
 :is(button, a):not(:disabled)[class*="hover:bg-emerald-900"]:hover {
+  background-color: #304456 !important;
+  border-color: #304456 !important;
+  color: #fff !important;
+}
+
+label[class*="hover:bg-emerald-800"]:hover {
   background-color: #304456 !important;
   border-color: #304456 !important;
   color: #fff !important;
