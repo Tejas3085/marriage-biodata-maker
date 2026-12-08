@@ -404,6 +404,7 @@ export default function PreviewPage() {
     { id: 34, name: "Elegant 17", img: "/templates/design-34.webp?v=3", frame: "/templates/t34.webp", textColor: "#212121", backgroundColor: "#fff", lineHeightFactor: 1.20, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.11, labelFontSize: 0.028, godTitleColor: "#4A148C", sectionTitleColor: "#FF8F00", userPhotomarginLeft: 0.09, labelMarginBottom: 0 },
     { id: 36, name: "Royal Maroon", img: "/templates/design-36.webp?v=3", frame: "/templates/t36.webp?v=1", textColor: "#38251f", backgroundColor: "#fefdf9", lineHeightFactor: 1.22, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.11, labelFontSize: 0.028, godTitleColor: "#7f1d1d", sectionTitleColor: "#b86209", userPhotomarginLeft: 0.09, labelMarginBottom: 0 },
     { id: 37, name: "Golden Mandala", img: "/templates/design-37.webp?v=3", frame: "/templates/t37.webp?v=1", textColor: "#3f2a22", backgroundColor: "#fef9ef", lineHeightFactor: 1.22, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.11, labelFontSize: 0.028, godTitleColor: "#7a1d2d", sectionTitleColor: "#a85b13", userPhotomarginLeft: 0.09, labelMarginBottom: 0 },
+    { id: 38, name: "Navy Gold Heritage", img: "/templates/design-38.webp?v=1", frame: "/templates/t38.webp?v=1", textColor: "#243447", backgroundColor: "#fbfaf5", lineHeightFactor: 1.22, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.11, labelFontSize: 0.028, godTitleColor: "#263e5a", sectionTitleColor: "#b48b45", userPhotomarginLeft: 0.09, labelMarginBottom: 0 },
 
   ];
 

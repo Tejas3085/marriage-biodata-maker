@@ -17,14 +17,14 @@ const BiodataForm = dynamic(() => import("../Biodata-Form/page"), {
 const designNames: Record<number, string> = {
   1: "Classic Maroon", 2: "Royal Blue", 4: "Traditional Frame", 5: "Minimal Ivory",
   6: "Royal Border", 7: "Floral Grace", 10: "Heritage", 11: "Sophisticated",
-  12: "Classic Red", 13: "Temple Gold", 14: "Pastel Blessing", 36: "Royal Maroon", 37: "Golden Mandala",
+  12: "Classic Red", 13: "Temple Gold", 14: "Pastel Blessing", 36: "Royal Maroon", 37: "Golden Mandala", 38: "Navy Gold Heritage",
 };
 const designCategories: Record<number, string> = {
   1: "Traditional", 2: "Classic", 4: "Traditional", 5: "Minimal", 6: "Traditional",
   7: "Modern", 10: "Traditional", 11: "Modern", 12: "Traditional", 13: "Traditional",
-  14: "Modern", 36: "Traditional", 37: "Traditional",
+  14: "Modern", 36: "Traditional", 37: "Traditional", 38: "Traditional",
 };
-const designs = Array.from({ length: 36 }, (_, index) => {
+const designs = Array.from({ length: 37 }, (_, index) => {
   const id = index + 1 + (index >= 2 ? 1 : 0);
   return {
     id,

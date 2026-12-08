@@ -71,6 +71,7 @@ const TEMPLATES = [
   { id: 22, name: "Auspicious", img: "/templates/design-22.webp?v=3" },
   { id: 36, name: "Royal Maroon", img: "/templates/design-36.webp?v=3" },
   { id: 37, name: "Golden Mandala", img: "/templates/design-37.webp?v=3" },
+  { id: 38, name: "Navy Gold Heritage", img: "/templates/design-38.webp?v=1" },
 ];
 
 const HOW_IT_WORKS_STEPS = [
