@@ -5,7 +5,7 @@ content = content.replace(
   /img:\s*"\/templates\/design-(\d+)\.webp"/g,
   (match, id) => {
     const num = Number(id);
-    if (num >= 1 && num <= 35) {
+    if (num >= 1 && num <= 34) {
       return match + `, frame: "/templates/t${num}.jpg"`;
     }
     return match + `, frame: "/templates/frame-${num}.webp"`;

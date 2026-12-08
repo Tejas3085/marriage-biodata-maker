@@ -381,3 +381,9 @@ label[class*="hover:bg-emerald-800"]:hover {
     animation: none;
   }
 }
+
+@media (max-width: 767px) {
+  .preview-canvas {
+    max-height: max(160px, min(42svh, calc(100svh - 430px)));
+  }
+}

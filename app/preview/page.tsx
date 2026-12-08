@@ -400,7 +400,7 @@ export default function PreviewPage() {
     { id: 30, name: "Elegant 17", img: "/templates/design-30.webp?v=3", frame: "/templates/t30.webp", textColor: "#212121", backgroundColor: "#fff", lineHeightFactor: 1.20, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.11, labelFontSize: 0.028, godTitleColor: "#4A148C", sectionTitleColor: "#FF8F00", userPhotomarginLeft: 0.09, labelMarginBottom: 0 },
     { id: 31, name: "Elegant 17", img: "/templates/design-31.webp?v=3", frame: "/templates/t31.webp", textColor: "#212121", backgroundColor: "#fff", lineHeightFactor: 1.20, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.11, labelFontSize: 0.028, godTitleColor: "#4A148C", sectionTitleColor: "#FF8F00", userPhotomarginLeft: 0.09, labelMarginBottom: 0 },
     { id: 32, name: "Elegant 17", img: "/templates/design-32.webp?v=3", frame: "/templates/t32.webp", textColor: "#212121", backgroundColor: "#fff", lineHeightFactor: 1.20, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.11, labelFontSize: 0.028, godTitleColor: "#4A148C", sectionTitleColor: "#FF8F00", userPhotomarginLeft: 0.09, labelMarginBottom: 0 },
-    { id: 33, name: "Elegant 17", img: "/templates/design-33.webp?v=3", frame: "/templates/t33.webp", textColor: "#212121", backgroundColor: "#fff", lineHeightFactor: 1.20, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.11, labelFontSize: 0.028, godTitleColor: "#4A148C", sectionTitleColor: "#FF8F00", userPhotomarginLeft: 0.09, labelMarginBottom: 0 },
+    { id: 33, name: "Elegant 17", img: "/templates/design-33.webp?v=4", frame: "/templates/t33.webp?v=4", textColor: "#212121", backgroundColor: "#fff", lineHeightFactor: 1.20, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.11, labelFontSize: 0.028, godTitleColor: "#4A148C", sectionTitleColor: "#FF8F00", userPhotomarginLeft: 0.09, labelMarginBottom: 0 },
     { id: 34, name: "Elegant 17", img: "/templates/design-34.webp?v=3", frame: "/templates/t34.webp", textColor: "#212121", backgroundColor: "#fff", lineHeightFactor: 1.20, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.11, labelFontSize: 0.028, godTitleColor: "#4A148C", sectionTitleColor: "#FF8F00", userPhotomarginLeft: 0.09, labelMarginBottom: 0 },
 
   ];
@@ -1106,12 +1106,12 @@ export default function PreviewPage() {
         </div>
       </header>
 
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-3 md:py-10 pb-32 md:pb-16">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-2 md:py-10 pb-32 md:pb-16">
         <div className="flex flex-col lg:flex-row gap-6 items-start">
           {/* LEFT — preview */}
           <div className="w-full lg:flex-1 min-w-0">
             <div className="bg-white rounded-2xl border border-slate-200 shadow-[0_20px_60px_-24px_rgba(15,23,42,0.25)] overflow-hidden">
-              <div className="flex items-center justify-between px-5 py-3.5 border-b border-slate-100">
+              <div className="flex items-center justify-between px-3 py-2 sm:px-5 sm:py-3.5 border-b border-slate-100">
                 <div className="flex items-center gap-2.5 min-w-0">
                   <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
                   <p className="text-[13.5px] font-semibold truncate">
@@ -1136,7 +1136,7 @@ export default function PreviewPage() {
                 </div>
               </div>
 
-              <div className="relative bg-[#f6f4f1] flex justify-center px-3 py-3 md:px-4 md:py-8 md:min-h-[52vh]">
+              <div className="relative bg-[#f6f4f1] flex justify-center px-2 py-2 md:px-4 md:py-8 md:min-h-[52vh]">
                 {isTemplateLoading && (
                   <div className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-white/80 backdrop-blur-[1px]">
                     <div className="w-10 h-10 rounded-full border-[3px] border-slate-200 border-t-emerald-700 animate-spin mb-3" />
@@ -1146,7 +1146,7 @@ export default function PreviewPage() {
 
                 <canvas
                   ref={canvasRef}
-                  className="shadow-[0_16px_50px_-20px_rgba(15,23,42,0.35)] rounded-[4px] w-auto h-auto max-w-full max-h-[50vh] mx-auto md:max-w-[560px] md:max-h-[56vh]"
+                  className="preview-canvas shadow-[0_16px_50px_-20px_rgba(15,23,42,0.35)] rounded-[4px] w-auto h-auto max-w-full mx-auto md:max-w-[560px] md:max-h-[56vh]"
                   style={{
                     aspectRatio: "600 / 950",
                     opacity: isTemplateLoading ? 0.4 : 1,
@@ -1154,8 +1154,8 @@ export default function PreviewPage() {
                 />
               </div>
 
-              <div className="lg:hidden border-t border-slate-100 px-3 py-3">
-                <div className="flex items-center justify-between mb-2">
+              <div className="lg:hidden border-t border-slate-100 px-2 py-2 sm:px-3 sm:py-3">
+                <div className="flex items-center justify-between mb-1.5 sm:mb-2">
                   <h2 className="text-[12.5px] font-semibold text-slate-900">Choose a template</h2>
                   <span className="text-[10.5px] text-slate-500">Swipe to browse</span>
                 </div>
@@ -1169,7 +1169,7 @@ export default function PreviewPage() {
                         onClick={() => handleSelectTemplate(tpl)}
                         aria-pressed={active}
                         aria-label={`Choose design ${tpl.id}${PAYMENTS_ENABLED && isPremiumTemplate(tpl.id) ? `, ₹${PREMIUM_PRICE_INR}` : ""}`}
-                        className={`w-[72px] shrink-0 text-left rounded-lg overflow-hidden border-2 transition ${active ? "border-emerald-700 shadow-sm" : "border-slate-200"}`}
+                        className={`w-16 sm:w-[72px] shrink-0 text-left rounded-lg overflow-hidden border-2 transition ${active ? "border-emerald-700 shadow-sm" : "border-slate-200"}`}
                       >
                         <span className="block w-full aspect-[3/4] relative bg-[#f6f4f1]">
                           <NextImage

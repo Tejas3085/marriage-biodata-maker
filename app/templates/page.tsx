@@ -53,7 +53,7 @@ const TEMPLATES = [
   { id: 30, name: "Design 30", img: "/templates/design-30.webp?v=3", tag: "Free" },
   { id: 31, name: "Design 31", img: "/templates/design-31.webp?v=3", tag: "Free" },
   { id: 32, name: "Design 32", img: "/templates/design-32.webp?v=3", tag: "Free" },
-  { id: 33, name: "Design 33", img: "/templates/design-33.webp?v=3", tag: "Free" },
+  { id: 33, name: "Design 33", img: "/templates/design-33.webp?v=4", tag: "Free" },
   { id: 34, name: "Design 34", img: "/templates/design-34.webp?v=3", tag: "Free" },
 ];
 

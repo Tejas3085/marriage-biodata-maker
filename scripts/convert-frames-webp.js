@@ -5,7 +5,7 @@ const path = require("path");
 const dir = path.join(__dirname, "..", "public", "templates");
 
 async function main() {
-  for (let i = 1; i <= 35; i++) {
+  for (let i = 1; i <= 34; i++) {
     const jpgPath = path.join(dir, `t${i}.jpg`);
     const webpPath = path.join(dir, `t${i}.webp`);
     if (!fs.existsSync(jpgPath)) continue;
@@ -18,7 +18,7 @@ async function main() {
   content = content.replace(/\/templates\/t(\d+)\.jpg/g, "/templates/t$1.webp");
   fs.writeFileSync(pagePath, content);
 
-  console.log("Converted t1-t35 to .webp and updated app/preview/page.tsx");
+  console.log("Converted t1-t34 to .webp and updated app/preview/page.tsx");
 }
 
 main().catch((err) => {

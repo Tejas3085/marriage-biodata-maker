@@ -30,9 +30,9 @@ const designs = Array.from({ length: 36 }, (_, index) => {
     id,
     name: designNames[id] ?? `Design ${id}`,
     category: designCategories[id] ?? "More designs",
-    img: `/templates/design-${id}.webp?v=3`,
+    img: `/templates/design-${id}.webp?v=4`,
   };
-});
+}).filter((design) => design.id !== 35);
 const steps = [
   { icon: FileText, title: "Tell your story", desc: "Add your personal, family and education details. Include a photo and the information you want to share." },
   { icon: LayoutTemplate, title: "Make it your own", desc: "Choose your language and a design you love. Preview your biodata before you download." },
