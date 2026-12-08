@@ -77,7 +77,7 @@ export default function TemplatesPage() {
             return (
               <TemplateCard
                 key={t.id}
-                t={{ ...t, tag: paid ? `₹${getTemplatePrice(t.id)} · Premium` : t.tag === "Premium" ? "Free" : t.tag }}
+                t={{ ...t, tag: paid ? `₹${getTemplatePrice(t.id)} · Premium` : "Free" }}
                 premium={paid}
               />
             );

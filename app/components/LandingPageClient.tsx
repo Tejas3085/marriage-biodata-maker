@@ -372,7 +372,7 @@ export default function LandingPageClient({ landing }: { landing: LandingData })
                 {[
                   {
                     title: "Free essentials",
-                    desc: "27+ templates, HD downloads and all languages are free forever. Remove the centered watermark from free designs for a one-time ₹29.",
+                    desc: "27+ templates, HD downloads and all languages are free forever. Remove the subtle repeating watermark from free designs for a one-time ₹29.",
                     icon: <BadgeCheck className="w-5 h-5" />,
                   },
                   {

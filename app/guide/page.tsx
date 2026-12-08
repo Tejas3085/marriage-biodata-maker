@@ -21,7 +21,7 @@ const FAQS = [
   { q: "What should a marriage biodata include?", a: "Personal details (name, age, height, education, occupation, income), family details (parents, siblings), partner expectations, and contact info. A clear photo and horoscope details (optional) complete it." },
   { q: "Which photo is best for a marriage biodata?", a: "A recent, well-lit, front-facing photo with a simple background and modest traditional or formal attire. Avoid selfies, sunglasses and group photos." },
   { q: "Should I make my biodata in Hindi or Marathi?", a: "Use the language your family and prospects are most comfortable with. Our maker supports English, Hindi (हिन्दी) and Marathi (मराठी) with proper Devanagari fonts." },
-  { q: "Is this biodata maker really free?", a: "Yes — free templates, HD downloads and sharing are available with no signup. Free designs include a centered website watermark, removable from all free designs on this device for a one-time ₹29. Premium designs are watermark-free. Your data never leaves your browser." },
+  { q: "Is this biodata maker really free?", a: "Yes — free templates, HD downloads and sharing are available with no signup. Free designs include a subtle repeating website watermark, removable from all free designs on this device for a one-time ₹29. Premium designs are watermark-free. Your data never leaves your browser." },
   { q: "What size should I print?", a: "A4 is standard. Our PNG export is high-resolution and looks crisp in both colour and black-and-white prints." },
 ];
 

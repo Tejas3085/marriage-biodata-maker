@@ -935,18 +935,29 @@ export default function PreviewPage() {
       drawBiodataContent(ctx, width, FIXED_HEIGHT, configFinal, images, adjustedTemplate, false);
     }
 
-    // Free designs carry a centered brand mark in the preview and every export.
-    // When payments are disabled, all designs are free; paid designs stay clean.
+    // Free designs carry a subtle repeating brand mark in the preview and exports.
+    // Paid designs and designs with watermark removal stay clean.
     if (!watermarkRemoved && (!PAYMENTS_ENABLED || !isPremiumTemplate(selectedTemplate.id))) {
       ctx.save();
-      ctx.translate(width / 2, FIXED_HEIGHT / 2);
-      ctx.rotate(-Math.PI / 5);
-      ctx.globalAlpha = 0.14;
+      ctx.globalAlpha = 0.075;
       ctx.fillStyle = "#475569";
-      ctx.font = '600 22px "Inter", sans-serif';
+      ctx.font = `600 ${Math.max(14, Math.round(width * 0.03))}px "Inter", sans-serif`;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.fillText("onlinefreebiodata.com", 0, 0);
+      const watermarkPoints = [
+        [width * 0.34, FIXED_HEIGHT * 0.22],
+        [width * 0.66, FIXED_HEIGHT * 0.36],
+        [width * 0.34, FIXED_HEIGHT * 0.50],
+        [width * 0.66, FIXED_HEIGHT * 0.64],
+        [width * 0.34, FIXED_HEIGHT * 0.78],
+      ];
+      watermarkPoints.forEach(([x, y]) => {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(-Math.PI / 5);
+        ctx.fillText("onlinefreebiodata.com", 0, 0);
+        ctx.restore();
+      });
       ctx.restore();
     }
   };
@@ -1116,9 +1127,20 @@ export default function PreviewPage() {
               <div className="flex items-center justify-between px-3 py-2 sm:px-5 sm:py-3.5 border-b border-slate-100">
                 <div className="flex items-center gap-2.5 min-w-0">
                   <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
-                  <p className="text-[13.5px] font-semibold truncate">
-                    {selectedTemplate ? `Design ${selectedTemplate.id} — ${selectedTemplate.name}` : "Your biodata"}
-                  </p>
+                  {PAYMENTS_ENABLED && selectedTemplate && !watermarkRemoved && !isPremiumTemplate(selectedTemplate.id) ? (
+                    <button
+                      type="button"
+                      onClick={() => setWatermarkPayOpen(true)}
+                      aria-label={`Remove watermark from all free designs for ₹${WATERMARK_REMOVAL_PRICE_INR}`}
+                      className="text-[12px] sm:text-[13px] font-semibold text-amber-900 hover:text-amber-700 whitespace-nowrap"
+                    >
+                      Remove watermark · ₹{WATERMARK_REMOVAL_PRICE_INR}
+                    </button>
+                  ) : (
+                    <p className="text-[13.5px] font-semibold truncate">
+                      {selectedTemplate ? `Design ${selectedTemplate.id} — ${selectedTemplate.name}` : "Your biodata"}
+                    </p>
+                  )}
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
                   {PAYMENTS_ENABLED && selectedTemplate && isPremiumTemplate(selectedTemplate.id) && (
@@ -1196,22 +1218,6 @@ export default function PreviewPage() {
                 </div>
               </div>
 
-              {PAYMENTS_ENABLED && selectedTemplate && !watermarkRemoved && !isPremiumTemplate(selectedTemplate.id) && (
-                <div className="hidden md:flex items-center justify-between gap-4 px-5 py-3 border-t border-amber-200 bg-amber-50">
-                  <div>
-                    <p className="text-[13px] font-semibold text-amber-950">Free design includes a centered watermark</p>
-                    <p className="mt-0.5 text-[11.5px] text-amber-900/75">One-time ₹{WATERMARK_REMOVAL_PRICE_INR} removes it from all free designs on this device.</p>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => setWatermarkPayOpen(true)}
-                    className="shrink-0 rounded-full bg-amber-900 px-4 py-2.5 text-[12px] font-semibold text-white hover:bg-amber-800 transition"
-                  >
-                    Remove watermark from all free designs · ₹{WATERMARK_REMOVAL_PRICE_INR}
-                  </button>
-                </div>
-              )}
-
               {/* Desktop actions */}
               <div className="hidden md:flex items-center gap-3 px-5 py-4 border-t border-slate-100 bg-white">
                 <button
@@ -1268,8 +1274,8 @@ export default function PreviewPage() {
                 {PAYMENTS_ENABLED
                   ? watermarkRemoved
                     ? "Watermark removed from all free designs on this device. Premium designs are watermark-free."
-                    : `Free designs include a centered watermark. Remove it from all free designs for ₹${WATERMARK_REMOVAL_PRICE_INR}; premium designs (₹${PREMIUM_PRICE_INR}) are watermark-free.`
-                  : "All designs are free and include a centered watermark."}
+                    : `Free designs include a subtle repeating watermark. Remove it from all free designs for ₹${WATERMARK_REMOVAL_PRICE_INR}; premium designs (₹${PREMIUM_PRICE_INR}) are watermark-free.`
+                  : "All designs are free and include a subtle repeating watermark."}
               </p>
 
               {/* Desktop: grid */}
@@ -1347,15 +1353,6 @@ export default function PreviewPage() {
       {/* Mobile sticky action bar */}
       <div className="fixed bottom-0 inset-x-0 z-50 md:hidden">
         <div className="mx-3 mb-3 rounded-2xl bg-white/95 backdrop-blur border border-slate-200 shadow-[0_12px_40px_-12px_rgba(15,23,42,0.4)] p-2.5 flex flex-col gap-2" style={{ paddingBottom: "calc(0.625rem + env(safe-area-inset-bottom))" }}>
-          {PAYMENTS_ENABLED && selectedTemplate && !watermarkRemoved && !isPremiumTemplate(selectedTemplate.id) && (
-            <button
-              type="button"
-              onClick={() => setWatermarkPayOpen(true)}
-              className="w-full rounded-xl border border-amber-300 bg-amber-50 px-3 py-2.5 text-left text-[12px] font-semibold text-amber-950"
-            >
-              <span className="block">Remove watermark from all free designs · ₹{WATERMARK_REMOVAL_PRICE_INR}</span>
-            </button>
-          )}
           <div className="flex gap-2.5">
             <button
               onClick={() => {

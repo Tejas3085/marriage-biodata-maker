@@ -6,17 +6,14 @@ export const PREMIUM_PRICE_INR = 49;
 export const WATERMARK_REMOVAL_PRICE_INR = 29;
 export const WATERMARK_REMOVAL_PRODUCT = "watermark_removal";
 
-// Master switch for premium payments. Set NEXT_PUBLIC_PAYMENTS_ENABLED=true
-// in your environment to turn payments ON; anything else (or unset) keeps
-// every template free. Safe to flip anytime — no code changes needed.
+// Payments are enabled by default. Set NEXT_PUBLIC_PAYMENTS_ENABLED=false
+// in your environment to make every template free.
 export const PAYMENTS_ENABLED =
   process.env.NEXT_PUBLIC_PAYMENTS_ENABLED !== "false";
 
-// Premium designs, deliberately spread across the whole gallery (early, mid
-// and late) so they feel like featured picks — not leftovers at the end.
-// Everything else is free forever. To make a template free/premium, just
-// add/remove its id here. (Ids must exist in the preview template list.)
-export const PREMIUM_TEMPLATE_IDS: number[] = [2, 6, 9, 13, 18, 23, 29, 34];
+// Curated premium designs with richer borders, stronger color, and distinct
+// styles. All other available templates remain free.
+export const PREMIUM_TEMPLATE_IDS: number[] = [2, 6, 7, 16, 21, 29, 36, 37];
 
 export function isPremiumTemplate(id: number): boolean {
   return PREMIUM_TEMPLATE_IDS.includes(id);
