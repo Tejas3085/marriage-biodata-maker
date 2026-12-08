@@ -30,7 +30,7 @@ const designs = Array.from({ length: 36 }, (_, index) => {
     id,
     name: designNames[id] ?? `Design ${id}`,
     category: designCategories[id] ?? "More designs",
-    img: `/templates/design-${id}.webp`,
+    img: `/templates/design-${id}.webp?v=2`,
   };
 });
 const steps = [

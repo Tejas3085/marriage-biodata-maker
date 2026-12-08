@@ -9,6 +9,12 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
     // Templates / photos are content-hashed by Next; long browser cache is safe.
     minimumCacheTTL: 31536000,
+    localPatterns: [
+      { pathname: "/templates/**" },
+      { pathname: "/Images/**" },
+      { pathname: "/gods/**" },
+      { pathname: "/icon/**" },
+    ],
   },
 
   // Compression
