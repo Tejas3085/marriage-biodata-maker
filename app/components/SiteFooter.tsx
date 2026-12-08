@@ -63,7 +63,7 @@ export default function SiteFooter() {
             <ul className="mt-4 space-y-2.5 text-[13.5px]">
               <li>Private — data stays in browser</li>
               <li>High-resolution PNG export</li>
-              <li>20+ designs for every tradition</li>
+              <li>36 designs for every tradition</li>
             </ul>
           </div>
         </div>

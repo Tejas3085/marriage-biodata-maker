@@ -9,6 +9,7 @@ import { useLanguageContext } from "../hooks/useLanguage";
 import { Download, Sparkles, Zap, ArrowLeft, Check, Pencil, Share2, Loader2, BadgeCheck, Printer, FileText, Image as ImageIcon, ChevronDown, Lock } from "lucide-react";
 import PayDialog from "../components/PayDialog";
 import { getTemplatePrice, hasUnlock, hasWatermarkRemoval, isPremiumTemplate, readUnlocks, saveUnlock, saveWatermarkRemoval, PREMIUM_PRICE_INR, WATERMARK_REMOVAL_PRICE_INR, PAYMENTS_ENABLED } from "./premium";
+import { TEMPLATE_NAMES } from "./templateCatalog";
 
 interface Field { label: string; value: string; }
 
@@ -406,7 +407,7 @@ export default function PreviewPage() {
     { id: 37, name: "Golden Mandala", img: "/templates/design-37.webp?v=3", frame: "/templates/t37.webp?v=1", textColor: "#3f2a22", backgroundColor: "#fef9ef", lineHeightFactor: 1.22, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.11, labelFontSize: 0.028, godTitleColor: "#7a1d2d", sectionTitleColor: "#a85b13", userPhotomarginLeft: 0.09, labelMarginBottom: 0 },
     { id: 38, name: "Navy Gold Heritage", img: "/templates/design-38.webp?v=1", frame: "/templates/t38.webp?v=1", textColor: "#243447", backgroundColor: "#fbfaf5", lineHeightFactor: 1.22, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.11, labelFontSize: 0.028, godTitleColor: "#263e5a", sectionTitleColor: "#b48b45", userPhotomarginLeft: 0.09, labelMarginBottom: 0 },
 
-  ];
+  ].map((template) => ({ ...template, name: TEMPLATE_NAMES[template.id] ?? template.name }));
 
 
 
@@ -1120,7 +1121,7 @@ export default function PreviewPage() {
         </div>
       </header>
 
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-2 md:py-10 pb-32 md:pb-16">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-2 md:py-10 pb-24 md:pb-16">
         <div className="flex flex-col lg:flex-row gap-6 items-start">
           {/* LEFT — preview */}
           <div className="w-full lg:flex-1 min-w-0">
@@ -1135,7 +1136,7 @@ export default function PreviewPage() {
                       aria-label={`Remove watermark from all free designs for ₹${WATERMARK_REMOVAL_PRICE_INR}`}
                       className="text-[12px] sm:text-[13px] font-semibold text-amber-900 hover:text-amber-700 whitespace-nowrap"
                     >
-                      Remove watermark · ₹{WATERMARK_REMOVAL_PRICE_INR}
+                      Remove all free watermarks · ₹{WATERMARK_REMOVAL_PRICE_INR}
                     </button>
                   ) : (
                     <p className="text-[13.5px] font-semibold truncate">
@@ -1193,7 +1194,7 @@ export default function PreviewPage() {
                         type="button"
                         onClick={() => handleSelectTemplate(tpl)}
                         aria-pressed={active}
-                        aria-label={`Choose design ${tpl.id}${PAYMENTS_ENABLED && isPremiumTemplate(tpl.id) ? `, ₹${PREMIUM_PRICE_INR}` : ""}`}
+                        aria-label={`Choose ${tpl.name}${PAYMENTS_ENABLED && isPremiumTemplate(tpl.id) ? `, ₹${PREMIUM_PRICE_INR}` : ""}`}
                         className={`w-16 sm:w-[72px] shrink-0 text-left rounded-lg overflow-hidden border-2 transition ${active ? "border-emerald-700 shadow-sm" : "border-slate-200"}`}
                       >
                         <span className="block w-full aspect-[3/4] relative bg-[#f6f4f1]">
@@ -1210,8 +1211,8 @@ export default function PreviewPage() {
                             <span className="absolute bottom-1 left-1 rounded bg-emerald-900/90 px-1 py-0.5 text-[8px] font-bold text-white">₹{PREMIUM_PRICE_INR}</span>
                           )}
                         </span>
-                        <span className={`block px-1 py-1 text-center text-[9.5px] font-semibold ${active ? "bg-emerald-700 text-white" : "bg-white text-slate-600"}`}>
-                          Design {tpl.id}
+                        <span className={`block truncate px-1 py-1 text-center text-[9px] font-semibold ${active ? "bg-emerald-700 text-white" : "bg-white text-slate-600"}`} title={tpl.name}>
+                          {tpl.name}
                         </span>
                       </button>
                     );
@@ -1310,8 +1311,8 @@ export default function PreviewPage() {
                           </span>
                         )}
                       </span>
-                      <span className={`block px-2 py-1.5 text-[11px] font-semibold text-center ${active ? "bg-emerald-700 text-white" : "bg-white text-slate-600"}`}>
-                        {tpl.id}
+                      <span className={`block truncate px-2 py-1.5 text-[10px] font-semibold text-center ${active ? "bg-emerald-700 text-white" : "bg-white text-slate-600"}`} title={tpl.name}>
+                        {tpl.name}
                       </span>
                     </button>
                   );
@@ -1320,7 +1321,7 @@ export default function PreviewPage() {
 
               <div className="mt-4 rounded-xl bg-slate-50 border border-slate-200 p-3.5 hidden lg:block">
                 <p className="text-[12.5px] text-slate-600 leading-relaxed">
-                  <span className="font-semibold text-slate-900">Tip:</span> darker borders (Classic Maroon) look rich in print; Minimal Ivory saves ink.
+                  <span className="font-semibold text-slate-900">Tip:</span> darker borders (Classic Maroon) look rich in print; Ivory Border saves ink.
                 </p>
               </div>
             </div>
@@ -1353,14 +1354,14 @@ export default function PreviewPage() {
 
       {/* Mobile sticky action bar */}
       <div className="fixed bottom-0 inset-x-0 z-50 md:hidden">
-        <div className="mx-3 mb-3 rounded-2xl bg-white/95 backdrop-blur border border-slate-200 shadow-[0_12px_40px_-12px_rgba(15,23,42,0.4)] p-2.5 flex flex-col gap-2" style={{ paddingBottom: "calc(0.625rem + env(safe-area-inset-bottom))" }}>
-          <div className="flex gap-2.5">
+        <div className="mx-3 mb-2 rounded-xl bg-white/95 backdrop-blur border border-slate-200 shadow-[0_8px_28px_-12px_rgba(15,23,42,0.35)] p-2" style={{ paddingBottom: "calc(0.375rem + env(safe-area-inset-bottom))" }}>
+          <div className="flex gap-2">
             <button
               onClick={() => {
                 localStorage.setItem('page', 'true');
                 router.push("/");
               }}
-              className="flex-1 inline-flex items-center justify-center gap-1.5 h-12 rounded-xl border border-slate-300 text-[14px] font-semibold text-slate-800"
+              className="flex-1 inline-flex items-center justify-center gap-1.5 h-11 rounded-lg border border-slate-300 text-[13px] font-semibold text-slate-800"
             >
               <Pencil className="w-4 h-4" /> Edit
             </button>
@@ -1368,7 +1369,7 @@ export default function PreviewPage() {
               onClick={handleShare}
               disabled={isSharing}
               aria-label="Share biodata"
-              className="w-12 h-12 rounded-xl border border-slate-300 flex items-center justify-center text-slate-800 disabled:opacity-60"
+              className="w-11 h-11 rounded-lg border border-slate-300 flex items-center justify-center text-slate-800 disabled:opacity-60"
             >
               {isSharing ? <Loader2 className="w-4 h-4 animate-spin" /> : <Share2 className="w-4 h-4" />}
             </button>
@@ -1379,7 +1380,7 @@ export default function PreviewPage() {
                 pngBusy={isDownloading}
                 pdfBusy={isPdfBusy}
                 label="Download"
-                triggerClassName="w-full inline-flex items-center justify-center gap-1.5 h-12 rounded-xl bg-emerald-700 text-white text-[14px] font-semibold"
+                triggerClassName="w-full inline-flex items-center justify-center gap-1.5 h-11 rounded-lg bg-emerald-700 text-white text-[13px] font-semibold"
               />
             </div>
           </div>

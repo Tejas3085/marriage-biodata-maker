@@ -7,29 +7,20 @@ import dynamic from "next/dynamic";
 import { ArrowRight, Check, ChevronLeft, ChevronRight, Download, FileText, Globe, LayoutTemplate, Plus, ShieldCheck, Flower2 } from "lucide-react";
 import Header from "./SiteHeader";
 import FooterPage from "./SiteFooter";
-import { getTemplatePrice, isPremiumTemplate, PREMIUM_PRICE_INR } from "../preview/premium";
+import { getTemplatePrice, isPremiumTemplate, PAYMENTS_ENABLED, PREMIUM_PRICE_INR, WATERMARK_REMOVAL_PRICE_INR } from "../preview/premium";
+import { TEMPLATE_CATEGORIES, TEMPLATE_NAMES } from "../preview/templateCatalog";
 import "./homepage.css";
 
 const BiodataForm = dynamic(() => import("../Biodata-Form/page"), {
   ssr: false,
   loading: () => <p className="p-12 text-center text-slate-600" role="status">Loading your biodata editor…</p>,
 });
-const designNames: Record<number, string> = {
-  1: "Classic Maroon", 2: "Royal Blue", 4: "Traditional Frame", 5: "Minimal Ivory",
-  6: "Royal Border", 7: "Floral Grace", 10: "Heritage", 11: "Sophisticated",
-  12: "Classic Red", 13: "Temple Gold", 14: "Pastel Blessing", 36: "Royal Maroon", 37: "Golden Mandala", 38: "Navy Gold Heritage",
-};
-const designCategories: Record<number, string> = {
-  1: "Traditional", 2: "Classic", 4: "Traditional", 5: "Minimal", 6: "Traditional",
-  7: "Modern", 10: "Traditional", 11: "Modern", 12: "Traditional", 13: "Traditional",
-  14: "Modern", 36: "Traditional", 37: "Traditional", 38: "Traditional",
-};
 const designs = Array.from({ length: 37 }, (_, index) => {
   const id = index + 1 + (index >= 2 ? 1 : 0);
   return {
     id,
-    name: designNames[id] ?? `Design ${id}`,
-    category: designCategories[id] ?? "More designs",
+    name: TEMPLATE_NAMES[id],
+    category: TEMPLATE_CATEGORIES[id],
     img: `/templates/design-${id}.webp?v=4`,
   };
 }).filter((design) => design.id !== 35);
@@ -85,12 +76,12 @@ export default function HomePage() {
             </div>
             <div className="home-preview-area">
               <div className="home-preview-orbit" aria-hidden="true" />
-              <div className="home-preview-label"><Flower2 size={16} strokeWidth={1.7} /> Explore three sample designs</div>
-              <div className="home-paper home-paper-demo home-paper-demo-left"><Image src="/templates/design-2.webp?v=3" alt="Royal blue marriage biodata template demo" width={1200} height={1900} sizes="(max-width: 767px) 38vw, 220px" /></div>
-              <div className="home-paper home-paper-demo home-paper-demo-right"><Image src="/templates/design-4.webp?v=3" alt="Traditional frame marriage biodata template demo" width={1200} height={1900} sizes="(max-width: 767px) 38vw, 220px" /></div>
-              <div className="home-paper"><Image src="/templates/design-1.webp?v=3" alt="Example of a completed Marathi marriage biodata with a traditional decorative border" width={1200} height={1900} priority sizes="(max-width: 640px) 72vw, 345px" /></div>
+              <div className="home-preview-label"><Flower2 size={16} strokeWidth={1.7} /> Premium samples · ₹49 each</div>
+              <div className="home-paper home-paper-demo home-paper-demo-left"><Image src="/templates/design-6.webp?v=3" alt="Floral Grace premium marriage biodata template sample" width={1200} height={1900} sizes="(max-width: 767px) 38vw, 220px" /></div>
+              <div className="home-paper home-paper-demo home-paper-demo-right"><Image src="/templates/design-7.webp?v=3" alt="Classic Wave premium marriage biodata template sample" width={1200} height={1900} sizes="(max-width: 767px) 38vw, 220px" /></div>
+              <div className="home-paper"><Image src="/templates/design-2.webp?v=3" alt="Royal Blue premium marriage biodata template sample" width={1200} height={1900} priority sizes="(max-width: 640px) 72vw, 345px" /></div>
               <div className="home-preview-note"><span className="home-note-icon"><Check size={15} /></span><div><strong>Ready to share</strong><p>A4 PDF · High-resolution PNG</p></div></div>
-              <p className="home-sample-caption">Traditional · Royal blue · Classic maroon</p>
+              <p className="home-sample-caption">Royal Blue · Floral Grace · Classic Wave</p>
             </div>
           </div>
         </section>
@@ -107,7 +98,7 @@ export default function HomePage() {
             <div ref={templateScrollRef} className="home-template-scroll" role="region" aria-label="All marriage biodata templates" tabIndex={0}>
               <div className="home-template-grid">{designs.map(d => <button key={d.id} className="home-template-card" onClick={() => selectDesign(d.id)} aria-label={`Choose ${d.name}${isPremiumTemplate(d.id) ? `, ₹${getTemplatePrice(d.id)}` : ", free"}`}><div className="home-template-image"><span className={isPremiumTemplate(d.id) ? "home-price premium" : "home-price"}>{isPremiumTemplate(d.id) ? `₹${getTemplatePrice(d.id)} · Premium` : "Free"}</span><Image src={d.img} alt={`${d.name} decorative biodata frame`} fill sizes="(max-width: 640px) 44vw, (max-width: 1024px) 45vw, 280px" className="object-contain" /></div><div className="home-template-meta"><div><h3>{d.name}</h3><p>{d.category} · A4 format</p></div><ArrowRight size={18} /></div></button>)}</div>
             </div>
-            <p className="home-pricing-note">Start with a free design. Selected premium templates are ₹{PREMIUM_PRICE_INR} each, one time.</p>
+            <p className="home-pricing-note">{PAYMENTS_ENABLED ? `Free designs include a repeating watermark. A one-time ₹${WATERMARK_REMOVAL_PRICE_INR} payment removes it from all free designs; premium templates are ₹${PREMIUM_PRICE_INR} each.` : "All templates are free to download with a subtle repeating watermark."}</p>
           </div>
         </section>
 
