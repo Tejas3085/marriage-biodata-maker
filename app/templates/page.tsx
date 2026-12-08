@@ -55,6 +55,8 @@ const TEMPLATES = [
   { id: 32, name: "Design 32", img: "/templates/design-32.webp?v=3", tag: "Free" },
   { id: 33, name: "Design 33", img: "/templates/design-33.webp?v=4", tag: "Free" },
   { id: 34, name: "Design 34", img: "/templates/design-34.webp?v=3", tag: "Free" },
+  { id: 36, name: "Royal Maroon", img: "/templates/design-36.webp?v=3", tag: "Free" },
+  { id: 37, name: "Golden Mandala", img: "/templates/design-37.webp?v=3", tag: "Free" },
 ];
 
 export default function TemplatesPage() {

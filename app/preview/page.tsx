@@ -402,6 +402,8 @@ export default function PreviewPage() {
     { id: 32, name: "Elegant 17", img: "/templates/design-32.webp?v=3", frame: "/templates/t32.webp", textColor: "#212121", backgroundColor: "#fff", lineHeightFactor: 1.20, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.11, labelFontSize: 0.028, godTitleColor: "#4A148C", sectionTitleColor: "#FF8F00", userPhotomarginLeft: 0.09, labelMarginBottom: 0 },
     { id: 33, name: "Elegant 17", img: "/templates/design-33.webp?v=4", frame: "/templates/t33.webp?v=4", textColor: "#212121", backgroundColor: "#fff", lineHeightFactor: 1.20, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.11, labelFontSize: 0.028, godTitleColor: "#4A148C", sectionTitleColor: "#FF8F00", userPhotomarginLeft: 0.09, labelMarginBottom: 0 },
     { id: 34, name: "Elegant 17", img: "/templates/design-34.webp?v=3", frame: "/templates/t34.webp", textColor: "#212121", backgroundColor: "#fff", lineHeightFactor: 1.20, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.11, labelFontSize: 0.028, godTitleColor: "#4A148C", sectionTitleColor: "#FF8F00", userPhotomarginLeft: 0.09, labelMarginBottom: 0 },
+    { id: 36, name: "Royal Maroon", img: "/templates/design-36.webp?v=3", frame: "/templates/t36.webp?v=1", textColor: "#38251f", backgroundColor: "#fefdf9", lineHeightFactor: 1.22, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.11, labelFontSize: 0.028, godTitleColor: "#7f1d1d", sectionTitleColor: "#b86209", userPhotomarginLeft: 0.09, labelMarginBottom: 0 },
+    { id: 37, name: "Golden Mandala", img: "/templates/design-37.webp?v=3", frame: "/templates/t37.webp?v=1", textColor: "#3f2a22", backgroundColor: "#fef9ef", lineHeightFactor: 1.22, godMarginTop: 0.05, godPhotoSize: 0.11, labelsLeftPadding: 0.11, labelFontSize: 0.028, godTitleColor: "#7a1d2d", sectionTitleColor: "#a85b13", userPhotomarginLeft: 0.09, labelMarginBottom: 0 },
 
   ];
 
@@ -1146,7 +1148,7 @@ export default function PreviewPage() {
 
                 <canvas
                   ref={canvasRef}
-                  className="preview-canvas shadow-[0_16px_50px_-20px_rgba(15,23,42,0.35)] rounded-[4px] w-auto h-auto max-w-full mx-auto md:max-w-[560px] md:max-h-[56vh]"
+                  className="shadow-[0_16px_50px_-20px_rgba(15,23,42,0.35)] rounded-[4px] w-auto h-auto max-w-full max-h-[50vh] mx-auto md:max-w-[560px] md:max-h-[56vh]"
                   style={{
                     aspectRatio: "600 / 950",
                     opacity: isTemplateLoading ? 0.4 : 1,
